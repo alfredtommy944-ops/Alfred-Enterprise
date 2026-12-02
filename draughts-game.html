@@ -71,7 +71,7 @@
                         IDA, Kenema
                     </span>
                 </div>
-                <p class="text-[11px] text-sky-100/80 truncate">8×8 Classic Board • 2-Player &amp; VS Computer • Mandatory Jumps</p>
+                <p class="text-[11px] text-sky-100/80 truncate">8×8 Classic Board • 2-Player &amp; VS Computer • Flying Kings</p>
             </div>
         </div>
 
@@ -191,7 +191,7 @@
             <ul class="space-y-2.5 text-xs text-sky-50/90 leading-relaxed">
                 <li><strong class="text-amber-300">1. Diagonal Movement:</strong> Men move diagonally forward one square onto an empty dark square.</li>
                 <li><strong class="text-amber-300">2. Mandatory Captures &amp; Multi-Jumps:</strong> When a jump over an opponent piece is available, you must capture. If another jump opens up right after, keep jumping!</li>
-                <li><strong class="text-amber-300">3. Kings (♛):</strong> Reaching the far back row crowns your piece a King, allowing diagonal moves forward and backward.</li>
+                <li><strong class="text-amber-300">3. Flying Kings (♛):</strong> Reaching the far back row crowns your piece a King, allowing long-distance diagonal moves and long-range captures across open squares in any diagonal direction.</li>
                 <li><strong class="text-amber-300">4. Winning:</strong> Capture all opponent pieces or block all of their legal moves to win the match.</li>
             </ul>
             <button type="button" onclick="closeRulesModal()" class="btn-press tile-gold w-full font-black text-xs py-2.5 rounded-2xl">
@@ -326,28 +326,77 @@
         function getPieceMoves(grid, r, c, onlyJumps = false) {
             const p = grid[r][c];
             if (!p) return [];
-            const dirs = [];
-            if (p.side === "light" || p.king) dirs.push([-1, -1], [-1, 1]);
-            if (p.side === "dark" || p.king) dirs.push([1, -1], [1, 1]);
 
             const jumps = [];
             const steps = [];
 
-            for (const [dr, dc] of dirs) {
-                const jr = r + dr * 2;
-                const jc = c + dc * 2;
-                const mr = r + dr;
-                const mc = c + dc;
-                if (jr >= 0 && jr < 8 && jc >= 0 && jc < 8 && !grid[jr][jc]) {
-                    const mid = grid[mr][mc];
-                    if (mid && mid.side !== p.side) {
-                        jumps.push({ fromR: r, fromC: c, toR: jr, toC: jc, capR: mr, capC: mc, isJump: true });
+            if (p.king) {
+                const allDirs = [[-1, -1], [-1, 1], [1, -1], [1, 1]];
+                for (const [dr, dc] of allDirs) {
+                    let curR = r + dr;
+                    let curC = c + dc;
+                    let enemyPos = null;
+
+                    while (curR >= 0 && curR < 8 && curC >= 0 && curC < 8) {
+                        const cell = grid[curR][curC];
+                        if (!cell) {
+                            if (!enemyPos) {
+                                if (!onlyJumps) {
+                                    steps.push({
+                                        fromR: r,
+                                        fromC: c,
+                                        toR: curR,
+                                        toC: curC,
+                                        capR: null,
+                                        capC: null,
+                                        isJump: false
+                                    });
+                                }
+                            } else {
+                                jumps.push({
+                                    fromR: r,
+                                    fromC: c,
+                                    toR: curR,
+                                    toC: curC,
+                                    capR: enemyPos.r,
+                                    capC: enemyPos.c,
+                                    isJump: true
+                                });
+                            }
+                        } else if (cell.side === p.side) {
+                            break;
+                        } else {
+                            if (enemyPos) {
+                                break;
+                            }
+                            enemyPos = { r: curR, c: curC };
+                        }
+
+                        curR += dr;
+                        curC += dc;
                     }
                 }
-                const sr = r + dr;
-                const sc = c + dc;
-                if (!onlyJumps && sr >= 0 && sr < 8 && sc >= 0 && sc < 8 && !grid[sr][sc]) {
-                    steps.push({ fromR: r, fromC: c, toR: sr, toC: sc, capR: null, capC: null, isJump: false });
+            } else {
+                const dirs = [];
+                if (p.side === "light") dirs.push([-1, -1], [-1, 1]);
+                if (p.side === "dark") dirs.push([1, -1], [1, 1]);
+
+                for (const [dr, dc] of dirs) {
+                    const jr = r + dr * 2;
+                    const jc = c + dc * 2;
+                    const mr = r + dr;
+                    const mc = c + dc;
+                    if (jr >= 0 && jr < 8 && jc >= 0 && jc < 8 && !grid[jr][jc]) {
+                        const mid = grid[mr][mc];
+                        if (mid && mid.side !== p.side) {
+                            jumps.push({ fromR: r, fromC: c, toR: jr, toC: jc, capR: mr, capC: mc, isJump: true });
+                        }
+                    }
+                    const sr = r + dr;
+                    const sc = c + dc;
+                    if (!onlyJumps && sr >= 0 && sr < 8 && sc >= 0 && sc < 8 && !grid[sr][sc]) {
+                        steps.push({ fromR: r, fromC: c, toR: sr, toC: sc, capR: null, capC: null, isJump: false });
+                    }
                 }
             }
 
@@ -499,7 +548,8 @@
             if (skill === "smart") {
                 let bestScore = -999;
                 for (const m of state.legalMoves) {
-                    let s = m.isJump ? 50 : 0;
+                    const dist = Math.max(Math.abs(m.toR - m.fromR), Math.abs(m.toC - m.fromC));
+                    let s = m.isJump ? 50 + dist * 6 : dist * 2;
                     if (m.toR === 7) s += 35;
                     if (m.toC === 0 || m.toC === 7) s += 8;
                     s += m.toR * 2 + Math.random() * 6;
