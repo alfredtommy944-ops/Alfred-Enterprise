@@ -498,7 +498,7 @@
 
     <script>
         const WHATSAPP_NUMBER = "23276655025";
-        const APP_DOWNLOAD_URL = "https://alfred-enterprise-store.netlify.app/#download-app";
+        const APP_DOWNLOAD_URL = "https://alfred-enterprise-store.netlify.app/download.html";
         const CACHE_PRODUCTS_KEY = "alfred_ent_cached_products_v1";
         const CACHE_PROFILE_KEY = "alfred_ent_cached_profile_v1";
         const SESSION_OWNER_KEY = "alfred_ent_owner_key_v1";
@@ -535,8 +535,8 @@
             if (topEl && topEl.children.length === 0) {
                 new QRCode(topEl, {
                     text: APP_DOWNLOAD_URL,
-                    width: 72,
-                    height: 72,
+                    width: 84,
+                    height: 84,
                     colorDark: "#0f172a",
                     colorLight: "#ffffff",
                     correctLevel: QRCode.CorrectLevel.H
@@ -918,7 +918,7 @@
             const cats = ["All", ...new Set([...DEFAULT_CATEGORIES, ...products.map(p => p.category).filter(Boolean)])];
             bar.innerHTML = cats.map(cat => {
                 const active = activeCategory === cat;
-                return `<button type="button" onclick="selectCategory('${cat.replace(/'/g, "\'")}')" class="px-3 py-1.5 rounded-full text-xs font-bold transition ${active ? "bg-amber-600 text-white shadow-xs" : "bg-slate-100 text-slate-700 hover:bg-amber-50"}">${cat}</button>`;
+                return `<button type="button" onclick="selectCategory('${cat.replace(/'/g, "'")}')" class="px-3 py-1.5 rounded-full text-xs font-bold transition ${active ? "bg-amber-600 text-white shadow-xs" : "bg-slate-100 text-slate-700 hover:bg-amber-50"}">${cat}</button>`;
             }).join("");
         }
 
@@ -1185,7 +1185,8 @@
                 `• Phone: ${phone}`,
                 `• Delivery Location: ${location}`,
                 `• Payment Method: ${payment}`
-            ].join("\n");
+            ].join("
+");
 
             closeQuickOrderModal();
             window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank");
@@ -1209,7 +1210,8 @@
                 `• Phone: ${phone}`,
                 `• Delivery Location: ${location}`,
                 `• Payment Method: ${payment}`
-            ].join("\n");
+            ].join("
+");
 
             window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank");
         }
