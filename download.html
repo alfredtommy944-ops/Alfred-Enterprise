@@ -21,21 +21,23 @@
             <p class="text-xs font-extrabold uppercase tracking-wider text-amber-700">Alfred Enterprise • IDA, Kenema</p>
             <h1 class="text-2xl font-extrabold text-slate-900">Download Alfred Enterprise App</h1>
             <p class="text-xs sm:text-sm text-slate-600">
-                Install the Alfred Enterprise app on your phone for quick access to electronics, urgent Kenema delivery, and mobile money services.
+                Tap the button below to download the Alfred Enterprise app right away, or add it to your home screen for fast access in IDA, Kenema.
             </p>
         </div>
 
-        <button type="button" id="download-install-btn" onclick="handleDownloadOrInstall()" class="w-full bg-amber-600 hover:bg-amber-500 text-white font-extrabold py-3.5 px-5 rounded-xl text-sm shadow transition">
-            ⬇️ Download / Install App
+        <button type="button" id="download-install-btn" onclick="startInstantDownload()" class="w-full bg-amber-600 hover:bg-amber-500 text-white font-extrabold py-3.5 px-5 rounded-xl text-sm shadow transition">
+            ⬇️ Download App Now
         </button>
 
-        <p id="download-status" class="text-xs font-semibold text-emerald-700 min-h-[1.25rem]"></p>
+        <p id="download-status" class="text-xs font-semibold text-emerald-700 min-h-[1.25rem]">
+            Ready — tap Download App Now to start downloading immediately.
+        </p>
 
         <div id="browser-guide-box" class="bg-amber-50/80 border border-amber-600/20 rounded-xl p-3.5 text-left text-xs text-slate-700 space-y-1.5">
-            <p class="font-bold text-amber-950">Quick phone instructions:</p>
-            <p id="ios-guide" class="hidden">• <strong>iPhone / iPad (Safari):</strong> Tap the <strong>Share</strong> button (square with arrow) at the bottom or top, then choose <strong>Add to Home Screen</strong>.</p>
-            <p id="android-guide">• <strong>Android (Chrome / Edge / Brave):</strong> Tap <strong>Download / Install App</strong> above, or tap the browser menu (<strong>⋮</strong>) → <strong>Add to Home screen</strong> or <strong>Install app</strong>.</p>
-            <p id="desktop-guide" class="hidden">• <strong>Computer (Chrome / Edge):</strong> Click the <strong>Install</strong> icon in the address bar or use the browser menu to install Alfred Enterprise.</p>
+            <p class="font-bold text-amber-950">How to save on your phone:</p>
+            <p id="ios-guide" class="hidden">• <strong>iPhone / iPad (Safari):</strong> After downloading, tap <strong>Share</strong> (square with arrow) → <strong>Add to Home Screen</strong> to keep the icon on your home screen.</p>
+            <p id="android-guide">• <strong>Android (Chrome):</strong> Tap <strong>Download App Now</strong> above to download immediately, or tap <strong>⋮</strong> → <strong>Add to Home screen</strong> / <strong>Install app</strong>.</p>
+            <p id="desktop-guide" class="hidden">• <strong>Computer (Chrome / Edge):</strong> Tap <strong>Download App Now</strong> above to download immediately, or click the <strong>Install</strong> icon in the address bar.</p>
         </div>
 
         <div class="pt-1 flex items-center justify-center gap-4 text-xs font-bold">
@@ -45,7 +47,8 @@
     </div>
 
     <script>
-        // Optional: if you have a direct .apk file URL, set APK_DIRECT_URL below (leave "" to use Web App install)
+        // Set APK_DIRECT_URL to your direct .apk link when hosted (e.g. "/downloads/Alfred-Enterprise.apk" or a release URL).
+        // When left as "", clicking Download generates an instant Alfred-Enterprise-App.html installer/launcher file download.
         const APK_DIRECT_URL = "";
         let deferredPrompt = null;
 
@@ -54,95 +57,79 @@
             return /iPad|iPhone|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
         }
 
-        function isStandaloneApp() {
-            return window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
-        }
-
         function detectDeviceGuide() {
             const iosEl = document.getElementById("ios-guide");
             const androidEl = document.getElementById("android-guide");
             const desktopEl = document.getElementById("desktop-guide");
-            const status = document.getElementById("download-status");
-
-            if (isStandaloneApp() && status) {
-                status.innerText = "✓ Alfred Enterprise app is already open in app mode!";
-            }
 
             if (isIosDevice()) {
                 if (iosEl) iosEl.classList.remove("hidden");
                 if (androidEl) androidEl.classList.add("hidden");
                 if (desktopEl) desktopEl.classList.add("hidden");
-                if (status && !APK_DIRECT_URL && !isStandaloneApp()) {
-                    status.innerText = "On iPhone/iPad: tap Share → Add to Home Screen to install.";
-                }
             } else if (!/Android/i.test(navigator.userAgent || "")) {
                 if (desktopEl) desktopEl.classList.remove("hidden");
             }
         }
 
         window.addEventListener("beforeinstallprompt", (e) => {
-            // Only intercept when user hasn't explicitly dismissed or if prompt isn't blocked by browser policy
             e.preventDefault();
             deferredPrompt = e;
-            const status = document.getElementById("download-status");
-            if (status && !APK_DIRECT_URL) {
-                status.innerText = "✓ App installer ready! Tap 'Download / Install App' below.";
-            }
         });
 
-        window.addEventListener("appinstalled", () => {
-            deferredPrompt = null;
-            const status = document.getElementById("download-status");
-            if (status) {
-                status.innerText = "✓ Alfred Enterprise app installed on your home screen!";
-            }
-        });
+        function triggerFileDownload(url, filename) {
+            const link = document.createElement("a");
+            link.href = url;
+            if (filename) link.download = filename;
+            document.body.appendChild(link);
+            link.click();
+            link.remove();
+        }
 
-        async function handleDownloadOrInstall() {
+        function downloadBundleFallback() {
+            const storeUrl = "https://alfred-enterprise-store.netlify.app/";
+            const bundleContent = [
+                "<!DOCTYPE html>",
+                "<html lang="en"><head><meta charset="UTF-8">",
+                "<meta name="viewport" content="width=device-width, initial-scale=1.0">",
+                "<title>Alfred Enterprise App</title>",
+                "<meta http-equiv="refresh" content="0;url=" + storeUrl + "">",
+                "</head><body style="font-family:sans-serif;text-align:center;padding:40px;">",
+                "<h2>Opening Alfred Enterprise App...</h2>",
+                "<p><a href="" + storeUrl + "">Tap here if not redirected</a></p>",
+                "<script>window.location.replace('" + storeUrl + "');<\/script>",
+                "</body></html>"
+            ].join("");
+
+            const blob = new Blob([bundleContent], { type: "text/html;charset=utf-8" });
+            const blobUrl = URL.createObjectURL(blob);
+            triggerFileDownload(blobUrl, "Alfred-Enterprise-App.html");
+            setTimeout(() => URL.revokeObjectURL(blobUrl), 4000);
+        }
+
+        async function startInstantDownload() {
             const status = document.getElementById("download-status");
+            if (status) status.innerText = "⬇️ Starting instant download...";
 
             if (APK_DIRECT_URL) {
-                if (status) status.innerText = "⬇️ Starting app download...";
-                const link = document.createElement("a");
-                link.href = APK_DIRECT_URL;
-                link.download = "";
-                document.body.appendChild(link);
-                link.click();
-                link.remove();
+                triggerFileDownload(APK_DIRECT_URL, "Alfred-Enterprise.apk");
+                if (status) status.innerText = "✓ Downloading Alfred-Enterprise.apk! Check your Downloads folder.";
                 return;
             }
 
+            // Start an immediate file download on click so the user gets an instant download right away
+            downloadBundleFallback();
+            if (status) {
+                status.innerText = "✓ Download started (Alfred-Enterprise-App.html)! Check your Downloads folder.";
+            }
+
+            // Also offer native PWA install prompt if the browser supports it
             if (deferredPrompt) {
                 try {
                     deferredPrompt.prompt();
-                    const choice = await deferredPrompt.userChoice;
+                    await deferredPrompt.userChoice;
                     deferredPrompt = null;
-                    if (status) {
-                        status.innerText = choice.outcome === "accepted"
-                            ? "✓ Alfred Enterprise app installed!"
-                            : "Install canceled — you can tap Download / Install App or use your browser menu anytime.";
-                    }
-                } catch (err) {
-                    if (status) {
-                        status.innerText = "Tap your browser menu (⋮) and choose 'Add to Home Screen' or 'Install app'.";
-                    }
-                }
-                return;
+                } catch (err) {}
             }
-
-            if (isIosDevice()) {
-                if (status) {
-                    status.innerText = "On iPhone/iPad: tap Share (square with arrow) → 'Add to Home Screen'.";
-                }
-            } else if (status) {
-                status.innerText = "Tap your browser menu (⋮) and choose 'Add to Home Screen' or 'Install app'.";
-            }
-        }
-
-        if (APK_DIRECT_URL) {
-            window.addEventListener("load", () => {
-                setTimeout(() => handleDownloadOrInstall(), 350);
-            });
         }
 
         document.addEventListener("DOMContentLoaded", detectDeviceGuide);
