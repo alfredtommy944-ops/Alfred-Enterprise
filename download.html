@@ -88,16 +88,16 @@
         function downloadBundleFallback() {
             const storeUrl = "https://alfred-enterprise-store.netlify.app/";
             const bundleContent = [
-                "<!DOCTYPE html>",
-                "<html lang="en"><head><meta charset="UTF-8">",
-                "<meta name="viewport" content="width=device-width, initial-scale=1.0">",
-                "<title>Alfred Enterprise App</title>",
-                "<meta http-equiv="refresh" content="0;url=" + storeUrl + "">",
-                "</head><body style="font-family:sans-serif;text-align:center;padding:40px;">",
-                "<h2>Opening Alfred Enterprise App...</h2>",
-                "<p><a href="" + storeUrl + "">Tap here if not redirected</a></p>",
-                "<script>window.location.replace('" + storeUrl + "');<\/script>",
-                "</body></html>"
+                '<!DOCTYPE html>',
+                '<html lang="en"><head><meta charset="UTF-8">',
+                '<meta name="viewport" content="width=device-width, initial-scale=1.0">',
+                '<title>Alfred Enterprise App</title>',
+                '<meta http-equiv="refresh" content="0;url=' + storeUrl + '">',
+                '</head><body style="font-family:sans-serif;text-align:center;padding:40px;">',
+                '<h2>Opening Alfred Enterprise App...</h2>',
+                '<p><a href="' + storeUrl + '">Tap here if not redirected</a></p>',
+                '<script>window.location.replace("' + storeUrl + '");<\/script>',
+                '</body></html>'
             ].join("");
 
             const blob = new Blob([bundleContent], { type: "text/html;charset=utf-8" });
@@ -136,7 +136,7 @@
 
         if ("serviceWorker" in navigator) {
             window.addEventListener("load", () => {
-                navigator.serviceWorker.register("/sw.js?v=3").catch(() => {});
+                navigator.serviceWorker.register("/sw.js?v=5").catch(() => {});
             });
         }
     </script>
