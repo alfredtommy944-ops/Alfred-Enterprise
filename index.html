@@ -498,7 +498,7 @@
 
     <script>
         const WHATSAPP_NUMBER = "23276655025";
-        const APP_DOWNLOAD_URL = "https://alfred-enterprise-store.netlify.app/#download-app";
+        const APP_DOWNLOAD_URL = "https://alfred-enterprise-store.netlify.app/download.html";
         const CACHE_PRODUCTS_KEY = "alfred_ent_cached_products_v1";
         const CACHE_PROFILE_KEY = "alfred_ent_cached_profile_v1";
         const SESSION_OWNER_KEY = "alfred_ent_owner_key_v1";
@@ -1267,8 +1267,8 @@
 
         if ("serviceWorker" in navigator) {
             window.addEventListener("load", () => {
-                navigator.serviceWorker.register("/sw.js?v=3")
-                    .then(() => console.log("Service Worker v3 registered"))
+                navigator.serviceWorker.register("/sw.js?v=5")
+                    .then(() => console.log("Service Worker v5 registered"))
                     .catch((err) => console.log("SW error:", err));
             });
         }
