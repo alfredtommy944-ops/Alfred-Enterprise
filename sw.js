@@ -1,7 +1,8 @@
-const CACHE_NAME = "alfred-enterprise-v4";
+const CACHE_NAME = "alfred-enterprise-v5";
 const STATIC_ASSETS = [
   "/",
   "/index.html",
+  "/download.html",
   "/manifest.webmanifest?v=2",
   "/icons/icon-192.jpg?v=2",
   "/icons/icon-512.jpg?v=2"
