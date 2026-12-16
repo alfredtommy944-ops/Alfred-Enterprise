@@ -802,30 +802,53 @@
             return true;
         }
 
+        async function fireInstantPushNotification(title, body) {
+            if (!("Notification" in window) || Notification.permission !== "granted") return;
+            const notifTitle = title || "Alfred Enterprise";
+            const notifBody = body || "Notifications are switched ON. You will receive instant updates from Alfred Enterprise.";
+            const options = {
+                body: notifBody,
+                icon: "/icons/icon-192.jpg?v=2",
+                badge: "/icons/icon-192.jpg?v=2",
+                tag: "alfred-instant-push-on",
+                renotify: true,
+                data: { url: "/#store-section" }
+            };
+            if ("serviceWorker" in navigator) {
+                try {
+                    const reg = await navigator.serviceWorker.ready;
+                    if (reg && typeof reg.showNotification === "function") {
+                        await reg.showNotification(notifTitle, options);
+                        return;
+                    }
+                } catch (e) {}
+            }
+            try {
+                new Notification(notifTitle, options);
+            } catch (e) {}
+        }
+
         async function enablePhoneNotifications() {
-            if (!("Notification" in window)) {
-                showNewDropPopup("New products have been dropped!", "Check out the latest items now available at Alfred Enterprise.");
-                return;
-            }
-            if (Notification.permission === "denied") {
-                alert("Phone notifications are blocked in your browser settings. Please allow notifications for this site so alerts pop up on your home screen.");
-                await updatePhoneAlertButtonState();
-                return;
-            }
+            if (!("Notification" in window)) return;
+            if (Notification.permission === "denied") return;
             try {
                 const permission = Notification.permission === "granted"
                     ? "granted"
                     : await Notification.requestPermission();
                 if (permission === "granted") {
-                    await registerBackgroundPushSubscription();
-                    await updatePhoneAlertButtonState();
-                    alert("✓ Home-screen alerts are now ON for Alfred Enterprise!");
+                    await fireInstantPushNotification(
+                        "🔔 Alfred Enterprise",
+                        "Notifications are ON — you will receive instant pop-up messages."
+                    );
+                    registerBackgroundPushSubscription()
+                        .then(() => updatePhoneAlertButtonState())
+                        .catch((pushErr) => console.warn("Push subscription note:", pushErr));
+                    updatePhoneAlertButtonState();
                 } else {
                     await updatePhoneAlertButtonState();
                 }
             } catch (err) {
                 await updatePhoneAlertButtonState();
-                alert("Could not turn on alerts yet: " + err.message);
             }
         }
 
