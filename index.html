@@ -10,28 +10,29 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="manifest" href="/manifest.webmanifest?v=2">
-    <meta name="theme-color" content="#b45309">
+    <meta name="theme-color" content="#0b2545">
     <link rel="icon" type="image/jpeg" sizes="192x192" href="/icons/icon-192.jpg?v=2">
     <link rel="icon" type="image/jpeg" sizes="512x512" href="/icons/icon-512.jpg?v=2">
     <link rel="apple-touch-icon" href="/icons/icon-512.jpg?v=2">
     <style>
         :root {
-            --ivory: #fdfcf9;
-            --cream: #f8f5ee;
-            --gold-deep: #78350f;
-            --gold-rich: #b45309;
-            --gold-bright: #d97706;
-            --champagne: #fef3c7;
+            --royal-blue: #0b2545;
+            --cobalt-deep: #0d3b66;
+            --electric-blue: #134074;
+            --gold-bright: #f4c430;
+            --gold-metallic: #d4af37;
+            --gold-deep: #b8860b;
+            --gold-light: #fef08a;
         }
         html {
             scroll-behavior: smooth;
         }
         body {
             font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-            background:
-                radial-gradient(circle at 12% 0%, rgba(217, 119, 6, 0.09) 0%, transparent 45%),
-                radial-gradient(circle at 88% 12%, rgba(245, 158, 11, 0.08) 0%, transparent 45%),
-                linear-gradient(180deg, #ffffff 0%, #fdfbf7 52%, #f7f3ea 100%) !important;
+            background: 
+                radial-gradient(circle at 10% 20%, rgba(26, 82, 118, 0.08) 0%, transparent 45%),
+                radial-gradient(circle at 90% 80%, rgba(212, 175, 55, 0.07) 0%, transparent 45%),
+                linear-gradient(180deg, #091a33 0%, #0d284a 12%, #ffffff 32%, #f8fafc 100%) !important;
             color: #0f172a;
             -webkit-font-smoothing: antialiased;
         }
@@ -39,15 +40,15 @@
             font-family: 'Cinzel', Georgia, serif;
         }
         .luxury-card {
-            background: linear-gradient(160deg, rgba(255, 255, 255, 0.99) 0%, rgba(254, 251, 243, 0.97) 100%);
-            border: 1px solid rgba(180, 83, 9, 0.25);
+            background: linear-gradient(155deg, rgba(255, 255, 255, 0.99) 0%, rgba(251, 253, 255, 0.98) 100%);
+            border: 1px solid rgba(212, 175, 55, 0.35);
             border-radius: 24px;
             padding: 28px;
             margin: 24px auto;
             max-width: 1120px;
             box-shadow:
-                0 20px 45px -15px rgba(15, 23, 42, 0.07),
-                0 4px 14px -4px rgba(180, 83, 9, 0.08),
+                0 20px 45px -15px rgba(11, 37, 69, 0.08),
+                0 4px 14px -4px rgba(212, 175, 55, 0.12),
                 inset 0 1px 0 rgba(255, 255, 255, 1);
             position: relative;
         }
@@ -57,13 +58,13 @@
             top: 0;
             left: 32px;
             right: 32px;
-            height: 2px;
-            background: linear-gradient(90deg, transparent, rgba(217, 119, 6, 0.6), transparent);
+            height: 2.5px;
+            background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.75), transparent);
             border-radius: 999px;
         }
         .luxury-gold-title {
             font-family: 'Cinzel', Georgia, serif;
-            background: linear-gradient(105deg, #78350f 0%, #b45309 45%, #d97706 78%, #92400e 100%);
+            background: linear-gradient(105deg, #0b2545 0%, #134074 35%, #d4af37 75%, #b8860b 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             font-weight: 800;
@@ -71,8 +72,8 @@
             margin-bottom: 10px;
         }
         .gold-divider {
-            height: 1px;
-            background: linear-gradient(90deg, transparent, rgba(180, 83, 9, 0.35), transparent);
+            height: 1.5px;
+            background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.45), transparent);
         }
         .service-pills {
             display: flex;
@@ -82,94 +83,107 @@
         }
         .service-pill {
             background: linear-gradient(135deg, #ffffff 0%, #fef3c7 100%);
-            border: 1px solid rgba(180, 83, 9, 0.32);
-            color: #78350f;
+            border: 1px solid rgba(212, 175, 55, 0.38);
+            color: #0b2545;
             padding: 9px 16px;
             border-radius: 999px;
             font-size: 0.85rem;
             font-weight: 700;
             letter-spacing: 0.2px;
-            box-shadow: 0 4px 12px rgba(180, 83, 9, 0.07), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+            box-shadow: 0 4px 12px rgba(11, 37, 69, 0.05), inset 0 1px 0 rgba(255, 255, 255, 0.95);
             transition: transform 0.2s ease, box-shadow 0.2s ease;
         }
         .service-pill:hover {
             transform: translateY(-1px);
-            box-shadow: 0 6px 16px rgba(180, 83, 9, 0.14);
+            box-shadow: 0 6px 16px rgba(212, 175, 55, 0.18);
         }
         .faith-banner {
             background:
-                radial-gradient(circle at top right, rgba(245, 158, 11, 0.14), transparent 55%),
-                linear-gradient(145deg, #ffffff 0%, #fffdf7 55%, #fef3c7 100%);
-            border: 1px solid rgba(180, 83, 9, 0.35);
+                radial-gradient(circle at top right, rgba(212, 175, 55, 0.14), transparent 55%),
+                linear-gradient(145deg, #0b2545 0%, #0d3b66 60%, #134074 100%);
+            border: 1px solid rgba(212, 175, 55, 0.45);
             border-radius: 24px;
             padding: 32px 26px;
             margin: 28px auto;
             max-width: 1120px;
             text-align: center;
-            box-shadow: 0 16px 36px -12px rgba(15, 23, 42, 0.07);
+            box-shadow: 0 16px 36px -12px rgba(11, 37, 69, 0.25);
             position: relative;
             overflow: hidden;
+            color: #ffffff;
         }
         .faith-quote {
             font-style: italic;
-            color: #1e293b;
+            color: #f8fafc;
             font-size: 1.12rem;
             line-height: 1.75;
             max-width: 780px;
             margin: 0 auto 12px auto;
         }
         .faith-ref {
-            color: #b45309;
+            color: #f4c430;
             font-weight: 800;
             font-size: 0.82rem;
             letter-spacing: 2px;
             text-transform: uppercase;
         }
         .product-lux-card {
-            background: linear-gradient(180deg, #ffffff 0%, #fdfbf7 100%);
-            border: 1px solid rgba(180, 83, 9, 0.22);
+            background: linear-gradient(180deg, #ffffff 0%, #fbfdff 100%);
+            border: 1px solid rgba(212, 175, 55, 0.28);
             border-radius: 22px;
             padding: 18px;
-            box-shadow: 0 12px 28px -10px rgba(15, 23, 42, 0.07);
+            box-shadow: 0 12px 28px -10px rgba(11, 37, 69, 0.06);
             transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
         }
         .product-lux-card:hover {
             transform: translateY(-4px);
-            border-color: rgba(217, 119, 6, 0.55);
-            box-shadow: 0 22px 42px -12px rgba(15, 23, 42, 0.13), 0 4px 16px rgba(217, 119, 6, 0.12);
+            border-color: rgba(212, 175, 55, 0.65);
+            box-shadow: 0 22px 42px -12px rgba(11, 37, 69, 0.15), 0 4px 16px rgba(212, 175, 55, 0.15);
         }
         .nav-chip {
             background: linear-gradient(180deg, #ffffff 0%, #fef3c7 100%);
-            border: 1px solid rgba(180, 83, 9, 0.32);
-            color: #78350f;
+            border: 1px solid rgba(212, 175, 55, 0.35);
+            color: #0b2545;
             transition: all 0.2s ease;
         }
         .nav-chip:hover {
             background: linear-gradient(180deg, #fef3c7 0%, #fde68a 100%);
-            border-color: rgba(180, 83, 9, 0.55);
+            border-color: rgba(212, 175, 55, 0.6);
             transform: translateY(-1px);
+        }
+        .logo-icon-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background: radial-gradient(circle, #134074 0%, #0b2545 100%);
+            border: 2px solid #d4af37;
+            color: #f4c430;
+            box-shadow: 0 2px 8px rgba(11, 37, 69, 0.15);
         }
     </style>
 </head>
 <body class="bg-white text-slate-900 min-h-screen pb-24">
 
     <!-- Top QR Code & App Download Strip -->
-    <div id="top-app-qr-strip" class="bg-gradient-to-r from-white via-amber-50/90 to-white text-slate-900 border-b border-amber-600/30 shadow-xs">
+    <div id="top-app-qr-strip" class="bg-gradient-to-r from-[#081a33] via-[#0b2545] to-[#081a33] text-white border-b border-[#d4af37]/40 shadow-md">
         <div class="max-w-6xl mx-auto px-4 py-2.5 flex flex-wrap items-center justify-between gap-3">
             <div class="flex items-center gap-3.5">
-                <div id="alfred-top-qr" class="bg-white p-1.5 rounded-xl shadow-md ring-2 ring-amber-500/35 shrink-0 leading-none" aria-label="Alfred Enterprise App QR Code"></div>
+                <div id="alfred-top-qr" class="bg-white p-1.5 rounded-xl shadow-md ring-2 ring-[#d4af37]/40 shrink-0 leading-none" aria-label="Alfred Enterprise App QR Code"></div>
                 <div>
-                    <p class="text-xs sm:text-sm font-extrabold tracking-wide text-amber-950 flex items-center gap-1.5">
+                    <p class="text-xs sm:text-sm font-extrabold tracking-wide text-[#f4c430] flex items-center gap-1.5">
                         <span>📱 Alfred Enterprise App — Scan to Download</span>
-                        <span class="hidden sm:inline-block text-[10px] uppercase tracking-widest bg-amber-100 text-amber-900 border border-amber-500/35 px-2 py-0.5 rounded-full">Official App</span>
+                        <span class="hidden sm:inline-block text-[10px] uppercase tracking-widest bg-[#d4af37]/20 text-[#fef08a] border border-[#d4af37]/40 px-2 py-0.5 rounded-full">Official App</span>
                     </p>
-                    <p class="text-[11px] text-slate-600 mt-0.5">
+                    <p class="text-[11px] text-slate-200 mt-0.5">
                         Scan the QR code with another camera or tap Download App to install on your phone.
                     </p>
                 </div>
             </div>
             <div class="flex items-center gap-2">
-                <a href="#download-app" onclick="handleDownloadAppClick(event)" class="bg-gradient-to-r from-amber-700 via-amber-600 to-amber-500 hover:from-amber-600 hover:to-amber-400 text-white font-extrabold text-xs px-4 py-2.5 rounded-xl shadow-md shadow-amber-700/20 transition whitespace-nowrap">
+                <a href="#download-app" onclick="handleDownloadAppClick(event)" class="bg-gradient-to-r from-[#d4af37] via-[#f4c430] to-[#b8860b] hover:brightness-110 text-[#0b2545] font-extrabold text-xs px-4 py-2.5 rounded-xl shadow-md shadow-[#0b2545]/30 transition whitespace-nowrap">
                     ⬇️ Download App
                 </a>
             </div>
@@ -178,12 +192,12 @@
 
     <!-- Phone-Style Pop-Up Notification Dialog for New Product Drops -->
     <div id="new-drop-popup" class="fixed inset-x-0 top-4 z-50 px-4 hidden pointer-events-none">
-        <div class="max-w-md mx-auto bg-white/95 backdrop-blur-md border-2 border-amber-600 rounded-3xl p-5 shadow-2xl pointer-events-auto space-y-3">
+        <div class="max-w-md mx-auto bg-white/95 backdrop-blur-md border-2 border-[#d4af37] rounded-3xl p-5 shadow-2xl pointer-events-auto space-y-3">
             <div class="flex items-start justify-between gap-3">
                 <div class="flex items-center gap-3">
-                    <span class="w-10 h-10 rounded-2xl bg-gradient-to-br from-amber-100 to-amber-200 border border-amber-600/30 flex items-center justify-center text-lg shrink-0 shadow-2xs">🔔</span>
+                    <span class="w-10 h-10 rounded-2xl bg-gradient-to-br from-[#0b2545] to-[#134074] border border-[#d4af37] flex items-center justify-center text-lg shrink-0 shadow-2xs">🔔</span>
                     <div>
-                        <p class="text-[10px] font-extrabold uppercase tracking-widest text-amber-700">Alfred Enterprise Alert</p>
+                        <p class="text-[10px] font-extrabold uppercase tracking-widest text-[#b8860b]">Alfred Enterprise Alert</p>
                         <h4 id="new-drop-popup-title" class="text-sm font-extrabold text-slate-900">New products have been dropped!</h4>
                     </div>
                 </div>
@@ -193,7 +207,7 @@
                 Fresh electronics and items are now available. Tap below to view them.
             </p>
             <div class="flex flex-wrap items-center gap-2 pt-1">
-                <a href="#store-section" onclick="dismissNewProductsBanner()" class="flex-1 text-center bg-gradient-to-r from-amber-700 to-amber-600 hover:from-amber-600 hover:to-amber-500 text-white px-4 py-2.5 rounded-xl text-xs font-bold shadow-xs transition">
+                <a href="#store-section" onclick="dismissNewProductsBanner()" class="flex-1 text-center bg-gradient-to-r from-[#0b2545] to-[#134074] hover:brightness-110 text-white px-4 py-2.5 rounded-xl text-xs font-bold shadow-xs transition">
                     View New Products
                 </a>
                 <button type="button" id="enable-phone-alerts-btn" onclick="enablePhoneNotifications()" class="bg-emerald-700 hover:bg-emerald-600 text-white px-3.5 py-2.5 rounded-xl text-xs font-bold shadow-xs transition">
@@ -204,23 +218,23 @@
     </div>
 
     <!-- Header & Business Profile -->
-    <header class="bg-white/95 border-b border-amber-600/25 px-4 py-3.5 sticky top-0 z-40 backdrop-blur-xl shadow-sm">
+    <header class="bg-[#0b2545] text-white border-b border-[#d4af37]/30 px-4 py-3.5 sticky top-0 z-40 backdrop-blur-xl shadow-md">
         <div class="max-w-6xl mx-auto flex flex-col lg:flex-row justify-between items-center gap-4">
             <div class="flex items-center gap-3.5">
-                <div class="relative">
-                    <img id="header-profile-img" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150" alt="Business Owner" decoding="async" fetchpriority="high" class="w-14 h-14 rounded-full object-cover border-2 border-amber-600 ring-4 ring-amber-500/15 shadow-md">
+                <div class="relative shrink-0">
+                    <img id="header-profile-img" src="7359c7-7-new_version.jpg" alt="Alfred Enterprise Logo" decoding="async" fetchpriority="high" class="w-16 h-16 rounded-xl object-contain border-2 border-[#d4af37] ring-4 ring-[#d4af37]/20 shadow-lg bg-[#0b2545]">
                     <span class="absolute -bottom-0.5 -right-0.5 w-4 h-4 bg-emerald-500 border-2 border-white rounded-full" title="Open for Business"></span>
                 </div>
                 <div>
-                    <div class="flex items-center gap-2">
-                        <h1 class="text-xl sm:text-2xl font-extrabold tracking-wide luxury-gold-title !mb-0">Alfred Enterprise</h1>
-                        <span class="hidden sm:inline-block text-[10px] font-extrabold uppercase tracking-widest bg-amber-100 text-amber-950 border border-amber-500/35 px-2.5 py-0.5 rounded-full">IDA Flagship</span>
+                    <div class="flex items-center gap-2 flex-wrap">
+                        <h1 class="text-xl sm:text-2xl font-extrabold tracking-wide text-[#f4c430] font-display">Alfred Enterprise</h1>
+                        <span class="text-[10px] font-extrabold uppercase tracking-widest bg-[#d4af37]/20 text-[#fef08a] border border-[#d4af37]/40 px-2.5 py-0.5 rounded-full">Your Trusted Electronics Shop</span>
                     </div>
-                    <p class="text-xs text-slate-600 font-medium mt-0.5">
+                    <p class="text-xs text-slate-200 font-medium mt-1">
                         IDA, Kenema City, Sierra Leone &nbsp;•&nbsp;
-                        <a href="tel:+23276655025" class="text-amber-800 hover:text-amber-600 font-bold underline decoration-amber-400">+23276655025</a>
+                        <a href="tel:+23276655025" class="text-[#f4c430] hover:text-white font-bold underline decoration-[#d4af37]">+23276655025</a>
                         &nbsp;/&nbsp;
-                        <a href="tel:+23290655025" class="text-amber-800 hover:text-amber-600 font-bold underline decoration-amber-400">+23290655025</a>
+                        <a href="tel:+23290655025" class="text-[#f4c430] hover:text-white font-bold underline decoration-[#d4af37]">+23290655025</a>
                     </p>
                 </div>
             </div>
@@ -240,11 +254,11 @@
                 <a href="./spirit-wisps-game.html" class="nav-chip px-3 py-2 rounded-xl font-bold text-xs">
                     ✨ Spirit Wisps
                 </a>
-                <button type="button" id="header-phone-alert-btn" onclick="enablePhoneNotifications()" class="bg-amber-50 hover:bg-amber-100 text-amber-950 border border-amber-600/35 px-3 py-2 rounded-xl font-bold text-xs transition">
+                <button type="button" id="header-phone-alert-btn" onclick="enablePhoneNotifications()" class="bg-sky-950/50 hover:bg-sky-900 text-[#f4c430] border border-[#d4af37]/35 px-3 py-2 rounded-xl font-bold text-xs transition">
                     🔔 Alerts
                 </button>
-                <button onclick="toggleCartModal()" class="bg-gradient-to-r from-amber-700 via-amber-600 to-amber-500 hover:from-amber-600 hover:to-amber-400 text-white px-4 py-2 rounded-xl font-bold text-xs sm:text-sm flex items-center gap-2 shadow-md shadow-amber-700/20 transition">
-                    🛒 Cart <span id="cart-count" class="bg-white text-amber-900 px-2 py-0.5 rounded-full text-xs font-extrabold shadow-2xs">0</span>
+                <button onclick="toggleCartModal()" class="bg-gradient-to-r from-[#d4af37] via-[#f4c430] to-[#b8860b] hover:brightness-110 text-[#0b2545] px-4 py-2 rounded-xl font-bold text-xs sm:text-sm flex items-center gap-2 shadow-md shadow-[#d4af37]/20 transition">
+                    🛒 Cart <span id="cart-count" class="bg-[#0b2545] text-white px-2 py-0.5 rounded-full text-xs font-extrabold shadow-2xs">0</span>
                 </button>
                 <button id="owner-toggle-btn" onclick="toggleOwnerMode()" class="bg-emerald-700 hover:bg-emerald-600 text-white px-4 py-2 rounded-xl font-semibold text-xs sm:text-sm shadow transition">
                     Owner Login
@@ -259,41 +273,56 @@
         <!-- Luxury Hero & Shop Storefront Showcase -->
         <section class="luxury-card !p-5 sm:!p-7 overflow-hidden space-y-5">
             <!-- Free Urgent Delivery Banner -->
-            <div class="bg-gradient-to-r from-amber-50 via-yellow-50/90 to-amber-100/80 border border-amber-600/35 rounded-2xl p-4 sm:p-5 text-center shadow-2xs space-y-1.5">
-                <div class="inline-flex items-center gap-2 bg-white border border-amber-500/35 text-amber-900 text-[11px] font-extrabold uppercase tracking-widest px-3 py-1 rounded-full shadow-2xs">
+            <div class="bg-gradient-to-r from-blue-50 via-amber-50 to-amber-100/60 border border-[#d4af37]/40 rounded-2xl p-4 sm:p-5 text-center shadow-2xs space-y-1.5">
+                <div class="inline-flex items-center gap-2 bg-[#0b2545] text-[#f4c430] border border-[#d4af37] text-[11px] font-extrabold uppercase tracking-widest px-3.5 py-1 rounded-full shadow-2xs">
                     <span>🚚 Complimentary Express Dispatch • Kenema &amp; IDA</span>
                 </div>
-                <p class="text-sm sm:text-base font-extrabold text-amber-950 pt-0.5">
+                <p class="text-sm sm:text-base font-extrabold text-[#0b2545] pt-0.5">
                     Free Urgent Delivery Around Kenema (Especially IDA Community)!
                 </p>
                 <p class="text-xs sm:text-sm text-slate-800 max-w-3xl mx-auto leading-relaxed">
                     Whenever you are in urgent need around Kenema, especially in the IDA community, you do not need to walk to our shop—just call
-                    <a href="tel:+23276655025" class="font-extrabold text-amber-800 hover:text-amber-600 underline">+23276655025</a>
+                    <a href="tel:+23276655025" class="font-extrabold text-[#0b2545] hover:text-amber-800 underline">+23276655025</a>
                     or
-                    <a href="tel:+23290655025" class="font-extrabold text-amber-800 hover:text-amber-600 underline">+23290655025</a>
+                    <a href="tel:+23290655025" class="font-extrabold text-[#0b2545] hover:text-amber-800 underline">+23290655025</a>
                     or send your order via WhatsApp, and we will bring the exact product right to where you are staying.
                 </p>
             </div>
 
-            <!-- Framed Storefront Photo -->
-            <div class="relative rounded-2xl overflow-hidden border border-amber-600/30 shadow-lg group">
-                <img src="store-front.jpg" alt="Alfred Enterprise Storefront at IDA, Kenema City" decoding="async" fetchpriority="high" class="w-full h-auto object-cover block transition duration-700 group-hover:scale-[1.01]">
-                <div class="bg-gradient-to-t from-white via-white/95 to-amber-50/80 backdrop-blur-md border-t border-amber-600/20 p-5 sm:p-6 text-center space-y-3">
-                    <span class="inline-block text-[11px] font-extrabold uppercase tracking-widest text-amber-800 bg-amber-100/80 border border-amber-500/30 px-3 py-0.5 rounded-full">
-                        Certified Electronics &amp; Financial Hub
-                    </span>
-                    <h2 class="font-display text-2xl sm:text-3xl font-extrabold luxury-gold-title !mb-0">Welcome to Alfred Enterprise</h2>
-                    <p class="text-xs sm:text-sm text-slate-600 max-w-2xl mx-auto leading-relaxed">
-                        Your premier destination for certified electronics, power solutions, and fast financial mobile money transfers at IDA, Kenema.
-                    </p>
-                    <div class="flex justify-center gap-3 flex-wrap pt-1">
-                        <a href="./draughts-game.html" class="bg-amber-700 hover:bg-amber-600 text-white px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm shadow transition">♟️ Play Draughts</a>
-                        <a href="#store-section" class="bg-gradient-to-r from-amber-600 to-amber-500 hover:from-amber-500 hover:to-amber-400 text-white px-5 py-2.5 rounded-xl font-extrabold text-xs sm:text-sm shadow transition">✨ Browse Products</a>
-                        <a href="#download-app" class="bg-amber-950 hover:bg-amber-900 text-white px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm shadow transition">⬇️ Download App</a>
-                        <a href="./skate-game.html" class="bg-emerald-700 hover:bg-emerald-600 text-white px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm shadow transition">🛹 IDA Street Skate</a>
-                        <a href="./air-hockey-game.html" class="bg-sky-700 hover:bg-sky-600 text-white px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm shadow transition">🏒 Air Hockey Smash</a>
-                        <a href="./spirit-wisps-game.html" class="bg-indigo-800 hover:bg-indigo-700 text-white px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm shadow transition">✨ Spirit Wisps</a>
-                        <a href="#about-section" class="bg-white border border-amber-600/40 text-amber-900 hover:bg-amber-50 px-5 py-2.5 rounded-xl font-semibold text-xs sm:text-sm shadow-2xs transition">About Business</a>
+            <!-- Framed Storefront Photo & Logo Identity -->
+            <div class="relative rounded-2xl overflow-hidden border border-[#d4af37]/30 shadow-lg group bg-gradient-to-b from-[#0b2545] to-[#0d3b66]">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 items-center p-6 text-white">
+                    <div class="space-y-4 order-2 md:order-1">
+                        <div class="flex items-center gap-3">
+                            <img src="7359c7-7-new_version.jpg" alt="Alfred Enterprise Logo" class="w-16 h-16 object-contain rounded-xl border border-[#d4af37] bg-[#0b2545]">
+                            <div>
+                                <span class="inline-block text-[11px] font-extrabold uppercase tracking-widest text-[#f4c430] bg-[#d4af37]/15 border border-[#d4af37]/40 px-3 py-0.5 rounded-full">
+                                    Certified Electronics &amp; Financial Hub
+                                </span>
+                                <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-[#f4c430] !mb-0 mt-1">Welcome to Alfred Enterprise</h2>
+                            </div>
+                        </div>
+                        <p class="text-xs sm:text-sm text-slate-200 max-w-xl leading-relaxed">
+                            Your premier destination for certified electronics, power solutions, and fast financial mobile money transfers at IDA, Kenema.
+                        </p>
+                        <!-- 5 Logo Icons Showcase -->
+                        <div class="flex flex-wrap items-center gap-3 pt-1">
+                            <div class="logo-icon-badge" title="Electricity & Power Plugs">🔌</div>
+                            <div class="logo-icon-badge" title="Audio & Headphones">🎧</div>
+                            <div class="logo-icon-badge" title="Security Locks">🔒</div>
+                            <div class="logo-icon-badge" title="LED & Lighting">💡</div>
+                            <div class="logo-icon-badge" title="Repairs & Tools">🛠️</div>
+                            <span class="text-[11px] font-bold text-[#fef08a]">Full Technical Service</span>
+                        </div>
+                        <div class="flex flex-wrap gap-2.5 pt-2">
+                            <a href="./draughts-game.html" class="bg-gradient-to-r from-[#d4af37] to-[#b8860b] text-[#0b2545] px-5 py-2.5 rounded-xl font-extrabold text-xs sm:text-sm shadow-md transition">♟️ Play Draughts</a>
+                            <a href="#store-section" class="bg-sky-600 hover:bg-sky-500 text-white px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm shadow transition">✨ Browse Products</a>
+                            <a href="#download-app" class="bg-[#134074] hover:bg-[#0d3b66] border border-[#d4af37]/40 text-white px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm shadow transition">⬇️ Download App</a>
+                            <a href="./skate-game.html" class="bg-emerald-700 hover:bg-emerald-600 text-white px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm shadow transition">🛹 Skate</a>
+                        </div>
+                    </div>
+                    <div class="order-1 md:order-2">
+                        <img src="store-front.jpg" alt="Alfred Enterprise Storefront at IDA, Kenema City" decoding="async" fetchpriority="high" class="w-full h-56 sm:h-64 object-cover rounded-xl border-2 border-[#d4af37]/40 shadow-inner block transition duration-700 group-hover:scale-[1.01]">
                     </div>
                 </div>
             </div>
@@ -356,7 +385,7 @@
                                 <label class="block text-xs font-bold text-amber-900">Sizes / Wattages &amp; Prices (NLe)</label>
                                 <p class="text-[11px] text-slate-500">Add as many size/watt options as you need (e.g. 5W, 7W, 10W, 60W).</p>
                             </div>
-                            <button type="button" onclick="addSizeRow()" class="bg-amber-600 hover:bg-amber-500 text-white px-3 py-1.5 rounded-xl text-xs font-bold shadow-2xs">+ Add Size/Watt</button>
+                            <button type="button" onclick="addSizeRow()" class="bg-[#0b2545] hover:bg-[#134074] text-white px-3 py-1.5 rounded-xl text-xs font-bold shadow-2xs">+ Add Size/Watt</button>
                         </div>
 
                         <div id="size-rows-container" class="space-y-2 max-h-48 overflow-y-auto pr-1">
@@ -370,9 +399,9 @@
 
                     <div class="sm:col-span-2">
                         <label class="block text-xs text-slate-600 font-semibold mb-1">Product Photo</label>
-                        <input type="file" id="new-prod-image" accept="image/*" class="w-full text-xs text-slate-700 file:mr-2 file:py-2 file:px-3.5 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-amber-600 file:text-white">
+                        <input type="file" id="new-prod-image" accept="image/*" class="w-full text-xs text-slate-700 file:mr-2 file:py-2 file:px-3.5 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-[#0b2545] file:text-white">
                         <div id="new-prod-preview-wrap" class="hidden mt-3 flex items-center gap-3 bg-white p-2.5 rounded-xl border border-slate-200">
-                            <img id="new-prod-preview-img" src="" alt="Selected product preview" class="w-20 h-20 object-cover rounded-xl border border-amber-600/30">
+                            <img id="new-prod-preview-img" src="" alt="Selected product preview" class="w-20 h-20 object-cover rounded-xl border border-[#d4af37]/30">
                             <div class="flex-1 space-y-1">
                                 <p id="new-prod-preview-status" class="text-xs font-semibold text-emerald-700">Selected photo ready</p>
                                 <button type="button" onclick="clearSelectedProductPhoto()" class="text-xs text-red-600 hover:text-red-500 font-semibold">Remove Photo</button>
@@ -384,46 +413,46 @@
                     <label class="block text-xs text-slate-600 font-semibold mb-1">Description</label>
                     <textarea id="new-prod-desc" rows="2" placeholder="Product details..." class="w-full bg-white border border-slate-300 rounded-xl p-2.5 text-sm text-slate-900"></textarea>
                 </div>
-                <button id="add-prod-btn" onclick="addNewProduct()" class="w-full bg-gradient-to-r from-amber-700 to-amber-600 hover:from-amber-600 hover:to-amber-500 text-white py-3 rounded-xl font-extrabold text-sm shadow transition">ADD NEW PRODUCT</button>
+                <button id="add-prod-btn" onclick="addNewProduct()" class="w-full bg-gradient-to-r from-[#0b2545] to-[#134074] hover:brightness-110 text-white py-3 rounded-xl font-extrabold text-sm shadow transition">ADD NEW PRODUCT</button>
             </div>
         </section>
 
         <!-- Store Section -->
         <section id="store-section" class="space-y-5 pt-2">
-            <div id="new-products-banner" class="hidden bg-gradient-to-r from-amber-50 via-yellow-50 to-amber-100 border border-amber-600/45 rounded-2xl p-4 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div id="new-products-banner" class="hidden bg-gradient-to-r from-blue-50 to-amber-50 border border-[#d4af37]/45 rounded-2xl p-4 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div class="flex items-start sm:items-center gap-3">
                     <span class="text-xl leading-none">🆕</span>
                     <div>
-                        <p id="new-products-banner-title" class="text-xs sm:text-sm font-extrabold text-amber-950">New products have been added!</p>
-                        <p id="new-products-banner-sub" class="text-[11px] text-amber-800">Check out the latest items available at Alfred Enterprise.</p>
+                        <p id="new-products-banner-title" class="text-xs sm:text-sm font-extrabold text-[#0b2545]">New products have been added!</p>
+                        <p id="new-products-banner-sub" class="text-[11px] text-slate-700">Check out the latest items available at Alfred Enterprise.</p>
                     </div>
                 </div>
                 <div class="flex items-center gap-2 self-end sm:self-center">
-                    <a href="#products-grid" onclick="dismissNewProductsBanner()" class="bg-amber-700 hover:bg-amber-600 text-white px-3.5 py-1.5 rounded-xl text-xs font-bold shadow-2xs transition">View Items</a>
-                    <button type="button" onclick="dismissNewProductsBanner()" aria-label="Dismiss new products notification" class="text-amber-900 hover:bg-amber-200/70 px-2 py-1 rounded-lg text-xs font-bold">✕</button>
+                    <a href="#products-grid" onclick="dismissNewProductsBanner()" class="bg-[#0b2545] text-white px-3.5 py-1.5 rounded-xl text-xs font-bold shadow-2xs transition">View Items</a>
+                    <button type="button" onclick="dismissNewProductsBanner()" aria-label="Dismiss new products notification" class="text-[#0b2545] hover:bg-amber-200/70 px-2 py-1 rounded-lg text-xs font-bold">✕</button>
                 </div>
             </div>
 
-            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-amber-600/25 pb-3">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-[#d4af37]/35 pb-3">
                 <div>
-                    <span class="text-[11px] font-extrabold uppercase tracking-widest text-amber-700">Curated Collection</span>
+                    <span class="text-[11px] font-extrabold uppercase tracking-widest text-[#134074]">Curated Collection</span>
                     <h3 class="text-2xl sm:text-3xl font-extrabold luxury-gold-title !mb-0">Available Products</h3>
                 </div>
-                <span id="product-count" class="inline-block bg-amber-100/80 border border-amber-600/25 text-amber-950 px-3 py-1 rounded-full text-xs font-bold self-start sm:self-auto">Loading items...</span>
+                <span id="product-count" class="inline-block bg-[#0b2545]/10 border border-[#d4af37]/40 text-[#0b2545] px-3 py-1 rounded-full text-xs font-bold self-start sm:self-auto">Loading items...</span>
             </div>
 
             <!-- Category Filter Bar, Instant Search Box & Price Sort -->
-            <div class="bg-white/95 backdrop-blur border border-amber-600/25 rounded-2xl p-4 sm:p-5 shadow-md space-y-3.5">
+            <div class="bg-white/95 backdrop-blur border border-[#d4af37]/25 rounded-2xl p-4 sm:p-5 shadow-md space-y-3.5">
                 <div class="flex flex-col sm:flex-row gap-3 items-stretch sm:items-center">
                     <div class="relative flex-1">
-                        <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-amber-700 text-xs pointer-events-none">🔍</span>
+                        <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#0b2545] text-xs pointer-events-none">🔍</span>
                         <input
                             type="search"
                             id="product-search-input"
                             oninput="handleSearchInput(this.value)"
                             placeholder="Search products by name, watt, or category..."
                             aria-label="Search products"
-                            class="w-full bg-slate-50/90 border border-slate-300 focus:border-amber-600 focus:bg-white focus:ring-2 focus:ring-amber-500/20 rounded-xl pl-9 pr-9 py-2.5 text-xs sm:text-sm text-slate-900 outline-none transition"
+                            class="w-full bg-slate-50/90 border border-slate-300 focus:border-[#d4af37] focus:bg-white focus:ring-2 focus:ring-[#d4af37]/20 rounded-xl pl-9 pr-9 py-2.5 text-xs sm:text-sm text-slate-900 outline-none transition"
                         >
                         <button
                             type="button"
@@ -439,7 +468,7 @@
                         id="product-sort-select"
                         onchange="handleSortChange(this.value)"
                         aria-label="Sort products by price"
-                        class="bg-slate-50/90 border border-slate-300 focus:border-amber-600 focus:bg-white focus:ring-2 focus:ring-amber-500/20 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-slate-900 font-semibold outline-none transition"
+                        class="bg-slate-50/90 border border-slate-300 focus:border-[#d4af37] focus:bg-white focus:ring-2 focus:ring-[#d4af37]/20 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-slate-900 font-semibold outline-none transition"
                     >
                         <option value="default">Sort: Featured</option>
                         <option value="price-asc">Price: Low to High</option>
@@ -456,7 +485,7 @@
         <section id="download-app" class="luxury-card space-y-4">
             <div class="flex flex-col md:flex-row items-center justify-between gap-6">
                 <div class="space-y-2.5 text-center md:text-left">
-                    <span class="inline-block bg-amber-100 text-amber-950 border border-amber-600/35 text-[11px] font-extrabold uppercase tracking-widest px-3.5 py-1 rounded-full">
+                    <span class="inline-block bg-[#0b2545]/10 text-[#0b2545] border border-[#d4af37]/40 text-[11px] font-extrabold uppercase tracking-widest px-3.5 py-1 rounded-full">
                         Alfred Enterprise Mobile App
                     </span>
                     <h2 class="text-xl sm:text-2xl font-extrabold luxury-gold-title !mb-0">Download Alfred Enterprise App</h2>
@@ -465,17 +494,17 @@
                     </p>
                     <p id="app-install-status" class="text-xs font-bold text-emerald-700"></p>
                     <div class="flex flex-wrap items-center justify-center md:justify-start gap-3 pt-1">
-                        <button type="button" id="install-pwa-btn" onclick="triggerAppDownloadOrInstall()" class="bg-gradient-to-r from-amber-700 via-amber-600 to-amber-500 hover:from-amber-600 hover:to-amber-400 text-white px-6 py-3 rounded-xl font-extrabold text-xs sm:text-sm shadow-lg shadow-amber-700/20 transition">
+                        <button type="button" id="install-pwa-btn" onclick="triggerAppDownloadOrInstall()" class="bg-gradient-to-r from-[#0b2545] via-[#134074] to-[#0b2545] hover:brightness-110 text-white px-6 py-3 rounded-xl font-extrabold text-xs sm:text-sm shadow-lg transition">
                             ⬇️ Download App
                         </button>
-                        <a href="#store-section" class="bg-white border border-amber-600/40 text-amber-900 hover:bg-amber-50 px-4 py-3 rounded-xl font-bold text-xs sm:text-sm transition">
+                        <a href="#store-section" class="bg-white border border-[#d4af37] text-[#0b2545] hover:bg-slate-50 px-4 py-3 rounded-xl font-bold text-xs sm:text-sm transition">
                             Continue in Browser
                         </a>
                     </div>
                 </div>
-                <div class="bg-gradient-to-b from-amber-50 to-white border-2 border-amber-500/40 rounded-3xl p-4 text-center shadow-lg shrink-0">
+                <div class="bg-gradient-to-b from-[#0b2545]/5 to-white border-2 border-[#d4af37] rounded-3xl p-4 text-center shadow-lg shrink-0">
                     <div id="alfred-card-qr" class="inline-block bg-white p-2.5 rounded-2xl shadow-inner"></div>
-                    <p class="text-[11px] font-extrabold uppercase tracking-wider text-amber-900 mt-2.5">Scan for Download App</p>
+                    <p class="text-[11px] font-extrabold uppercase tracking-wider text-[#0b2545] mt-2.5">Scan for Download App</p>
                 </div>
             </div>
         </section>
@@ -484,18 +513,25 @@
         <section id="about-section" class="luxury-card space-y-4">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                 <div>
-                    <span class="text-[11px] font-extrabold uppercase tracking-widest text-amber-700">Trusted Community Leadership</span>
+                    <span class="text-[11px] font-extrabold uppercase tracking-widest text-[#0b2545]">Trusted Community Leadership</span>
                     <h2 class="text-xl sm:text-2xl font-extrabold luxury-gold-title !mb-0">About Alfred Enterprise — IDA, Kenema</h2>
                 </div>
-                <span class="text-xs font-bold text-slate-600 bg-amber-50 border border-amber-500/30 px-3 py-1 rounded-full self-start sm:self-auto">Est. IDA, Kenema City</span>
+                <span class="text-xs font-bold text-[#0b2545] bg-[#d4af37]/15 border border-[#d4af37]/35 px-3 py-1 rounded-full self-start sm:self-auto">Est. IDA, Kenema City</span>
             </div>
             <div class="gold-divider"></div>
-            <p class="text-slate-700 leading-relaxed text-sm sm:text-base">
-                <strong>Alfred Enterprise</strong> is a trusted, premier business hub located at <strong>IDA, Kenema City</strong>. 
-                Founded and managed by <strong>Alfred</strong>, a well-known and respected businessman in the IDA community, we specialize in high-quality electronics, reliable gadgets, and fast financial solutions.
-            </p>
+            <div class="flex flex-col md:flex-row items-center gap-5">
+                <img src="7359c7-7-new_version.jpg" alt="Alfred Enterprise Logo" class="w-24 h-24 object-contain rounded-2xl border border-[#d4af37] bg-[#0b2545] shrink-0">
+                <p class="text-slate-700 leading-relaxed text-sm sm:text-base">
+                    <strong>Alfred Enterprise</strong> is a trusted, premier business hub located at <strong>IDA, Kenema City</strong>. 
+                    Founded and managed by <strong>Alfred</strong>, a well-known and respected businessman in the IDA community, we specialize in high-quality electronics, reliable gadgets, and fast financial solutions.
+                </p>
+            </div>
             <div class="service-pills">
-                <span class="service-pill">⚡ Quality Electronics</span>
+                <span class="service-pill">🔌 Quality Electronics</span>
+                <span class="service-pill">🎧 Audio & Accessories</span>
+                <span class="service-pill">🔒 Secure Service</span>
+                <span class="service-pill">💡 Solar & Power</span>
+                <span class="service-pill">🛠️ Technical Repairs</span>
                 <span class="service-pill">🟠 Orange Money</span>
                 <span class="service-pill">🔴 AfriMoney</span>
                 <span class="service-pill">🟣 QMoney</span>
@@ -506,7 +542,7 @@
 
         <!-- Word of Faith Section -->
         <section class="faith-banner">
-            <p class="text-amber-600 text-lg mb-2">✦</p>
+            <p class="text-[#f4c430] text-lg mb-2">✦</p>
             <p class="faith-quote">
                 "Jesus Christ is our Lord and Savior—let us follow Him. He is the Way, the Truth, and the Life; 
                 no one comes to the Father except through Him."
@@ -518,31 +554,31 @@
 
     <!-- Single-Product Quick WhatsApp Customer Details Modal -->
     <div id="quick-order-modal" class="fixed inset-0 bg-slate-950/55 hidden z-50 flex items-center justify-center p-4 backdrop-blur-sm">
-        <div class="bg-white border border-amber-600/35 rounded-3xl w-full max-w-md p-6 shadow-2xl space-y-4">
+        <div class="bg-white border border-[#d4af37] rounded-3xl w-full max-w-md p-6 shadow-2xl space-y-4">
             <div class="flex justify-between items-center border-b border-slate-200 pb-3">
                 <h3 class="text-lg font-extrabold luxury-gold-title !mb-0">Customer Details for WhatsApp Order</h3>
                 <button type="button" onclick="closeQuickOrderModal()" class="text-slate-500 hover:text-slate-900 font-bold text-lg px-2">✕</button>
             </div>
-            <div id="quick-order-summary" class="bg-gradient-to-r from-amber-50 to-yellow-50/70 border border-amber-600/25 rounded-2xl p-3.5 text-xs text-slate-800 space-y-1">
-                <p class="font-extrabold text-amber-950 text-sm" id="quick-order-item-name">Item</p>
+            <div id="quick-order-summary" class="bg-gradient-to-r from-blue-50 to-amber-50/50 border border-[#d4af37]/30 rounded-2xl p-3.5 text-xs text-slate-800 space-y-1">
+                <p class="font-extrabold text-[#0b2545] text-sm" id="quick-order-item-name">Item</p>
                 <p id="quick-order-item-option" class="text-slate-700 font-semibold">Option: Standard — NLe 0</p>
             </div>
             <div class="space-y-3">
                 <div>
                     <label class="block text-[11px] text-slate-700 font-bold mb-1">Full Name *</label>
-                    <input type="text" id="quick-cust-name" placeholder="e.g. Mohamed Brima" class="w-full bg-slate-50 border border-slate-300 focus:border-amber-600 focus:bg-white rounded-xl p-2.5 text-xs text-slate-900 outline-none">
+                    <input type="text" id="quick-cust-name" placeholder="e.g. Mohamed Brima" class="w-full bg-slate-50 border border-slate-300 focus:border-[#d4af37] focus:bg-white rounded-xl p-2.5 text-xs text-slate-900 outline-none">
                 </div>
                 <div>
                     <label class="block text-[11px] text-slate-700 font-bold mb-1">Phone Number *</label>
-                    <input type="tel" id="quick-cust-phone" placeholder="e.g. +23276XXXXXX" class="w-full bg-slate-50 border border-slate-300 focus:border-amber-600 focus:bg-white rounded-xl p-2.5 text-xs text-slate-900 outline-none">
+                    <input type="tel" id="quick-cust-phone" placeholder="e.g. +23276XXXXXX" class="w-full bg-slate-50 border border-slate-300 focus:border-[#d4af37] focus:bg-white rounded-xl p-2.5 text-xs text-slate-900 outline-none">
                 </div>
                 <div>
                     <label class="block text-[11px] text-slate-700 font-bold mb-1">Customer Address / Delivery Location *</label>
-                    <input type="text" id="quick-cust-location" placeholder="e.g. IDA, Kenema City" class="w-full bg-slate-50 border border-slate-300 focus:border-amber-600 focus:bg-white rounded-xl p-2.5 text-xs text-slate-900 outline-none">
+                    <input type="text" id="quick-cust-location" placeholder="e.g. IDA, Kenema City" class="w-full bg-slate-50 border border-slate-300 focus:border-[#d4af37] focus:bg-white rounded-xl p-2.5 text-xs text-slate-900 outline-none">
                 </div>
                 <div>
                     <label class="block text-[11px] text-slate-700 font-bold mb-1">Payment Method *</label>
-                    <select id="quick-cust-payment" class="w-full bg-slate-50 border border-slate-300 focus:border-amber-600 focus:bg-white rounded-xl p-2.5 text-xs text-slate-900 outline-none">
+                    <select id="quick-cust-payment" class="w-full bg-slate-50 border border-slate-300 focus:border-[#d4af37] focus:bg-white rounded-xl p-2.5 text-xs text-slate-900 outline-none">
                         <option value="Orange Money">Orange Money</option>
                         <option value="QMoney">QMoney</option>
                         <option value="AfriMoney">AfriMoney</option>
@@ -561,7 +597,7 @@
 
     <!-- Shopping Cart Modal -->
     <div id="cart-modal" class="fixed inset-0 bg-slate-950/55 hidden z-50 flex justify-end backdrop-blur-sm">
-        <div class="bg-white border-l border-amber-600/30 w-full max-w-md h-full p-6 flex flex-col justify-between shadow-2xl overflow-y-auto">
+        <div class="bg-white border-l border-[#d4af37]/30 w-full max-w-md h-full p-6 flex flex-col justify-between shadow-2xl overflow-y-auto">
             <div class="space-y-4">
                 <div class="flex justify-between items-center border-b border-slate-200 pb-3">
                     <h3 class="text-lg font-extrabold luxury-gold-title !mb-0">Your Shopping Cart</h3>
@@ -570,8 +606,8 @@
                 <div id="cart-items" class="space-y-3 max-h-[35vh] overflow-y-auto">
                     <p class="text-xs text-slate-500">Your cart is empty.</p>
                 </div>
-                <div class="bg-amber-50/40 p-4 rounded-2xl border border-amber-600/25 space-y-3 mt-2">
-                    <h4 class="font-bold text-xs text-amber-900">Customer Details &amp; Payment</h4>
+                <div class="bg-[#0b2545]/5 p-4 rounded-2xl border border-[#d4af37]/25 space-y-3 mt-2">
+                    <h4 class="font-bold text-xs text-[#0b2545]">Customer Details &amp; Payment</h4>
                     <div>
                         <label class="block text-[11px] text-slate-700 font-semibold mb-1">Full Name</label>
                         <input type="text" id="cust-name" placeholder="e.g. Mohamed Brima" class="w-full bg-white border border-slate-300 rounded-xl p-2 text-xs text-slate-900">
@@ -598,7 +634,7 @@
             <div class="border-t border-slate-200 pt-4 space-y-3 mt-4">
                 <div class="flex justify-between font-extrabold text-base text-slate-900">
                     <span>Total:</span>
-                    <span id="cart-total" class="text-amber-800 font-extrabold">NLe 0.00</span>
+                    <span id="cart-total" class="text-[#0b2545] font-extrabold">NLe 0.00</span>
                 </div>
                 <button onclick="checkoutWhatsApp()" class="w-full bg-gradient-to-r from-emerald-700 to-emerald-600 hover:from-emerald-600 hover:to-emerald-500 text-white py-3.5 rounded-xl font-extrabold text-sm shadow-lg flex items-center justify-center gap-2 transition">
                     📲 Send Order via WhatsApp
@@ -617,8 +653,8 @@
         const DEFAULT_CATEGORIES = ["Lighting & Power", "Electronics", "Digital Services", "Hardware"];
         const FALLBACK_PRODUCT_IMG = "data:image/svg+xml;utf8," + encodeURIComponent(
             `<svg xmlns="http://www.w3.org/2000/svg" width="300" height="160" viewBox="0 0 300 160">
-                <rect width="300" height="160" fill="#fef3c7"/>
-                <text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="#92400e" font-family="sans-serif" font-size="14" font-weight="bold">Alfred Enterprise</text>
+                <rect width="300" height="160" fill="#0b2545"/>
+                <text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="#d4af37" font-family="sans-serif" font-size="14" font-weight="bold">Alfred Enterprise</text>
             </svg>`
         );
 
@@ -648,7 +684,7 @@
                     text: APP_DOWNLOAD_URL,
                     width: 72,
                     height: 72,
-                    colorDark: "#0f172a",
+                    colorDark: "#0b2545",
                     colorLight: "#ffffff",
                     correctLevel: QRCode.CorrectLevel.H
                 });
@@ -658,7 +694,7 @@
                     text: APP_DOWNLOAD_URL,
                     width: 148,
                     height: 148,
-                    colorDark: "#0f172a",
+                    colorDark: "#0b2545",
                     colorLight: "#ffffff",
                     correctLevel: QRCode.CorrectLevel.H
                 });
@@ -1029,7 +1065,7 @@
             const cats = ["All", ...new Set([...DEFAULT_CATEGORIES, ...products.map(p => p.category).filter(Boolean)])];
             bar.innerHTML = cats.map(cat => {
                 const active = activeCategory === cat;
-                return `<button type="button" onclick="selectCategory('${cat.replace(/'/g, "\\'")}')" class="px-3.5 py-1.5 rounded-full text-xs font-bold transition ${active ? "bg-gradient-to-r from-amber-700 to-amber-600 text-white shadow-sm" : "bg-amber-50/70 text-slate-700 border border-amber-500/20 hover:bg-amber-100/80"}">${cat}</button>`;
+                return `<button type="button" onclick="selectCategory('${cat.replace(/'/g, "\\'")}')" class="px-3.5 py-1.5 rounded-full text-xs font-bold transition ${active ? "bg-gradient-to-r from-[#0b2545] to-[#134074] text-white shadow-sm border border-[#d4af37]/40" : "bg-blue-50/70 text-[#0b2545] border border-[#d4af37]/20 hover:bg-blue-100/80"}">${cat}</button>`;
             }).join("");
         }
 
@@ -1086,7 +1122,7 @@
             countEl.innerText = `${filtered.length} item${filtered.length === 1 ? "" : "s"} available`;
 
             if (filtered.length === 0) {
-                grid.innerHTML = `<div class="col-span-full text-center py-12 text-sm text-slate-500 bg-white rounded-3xl border border-amber-500/20 shadow-2xs">No matching products found.</div>`;
+                grid.innerHTML = `<div class="col-span-full text-center py-12 text-sm text-slate-500 bg-white rounded-3xl border border-[#d4af37]/20 shadow-2xs">No matching products found.</div>`;
                 return;
             }
 
@@ -1100,9 +1136,9 @@
                 return `
                     <div class="product-lux-card flex flex-col justify-between space-y-3.5">
                         <div class="space-y-3">
-                            <div class="relative overflow-hidden rounded-2xl bg-amber-50/80 border border-amber-500/15">
+                            <div class="relative overflow-hidden rounded-2xl bg-slate-50 border border-[#d4af37]/15">
                                 <img src="${item.image || FALLBACK_PRODUCT_IMG}" onerror="this.src='${FALLBACK_PRODUCT_IMG}'" alt="${item.name}" class="w-full h-48 object-cover transition duration-500 hover:scale-105">
-                                <span class="absolute top-2.5 right-2.5 text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full bg-white/95 text-amber-900 border border-amber-600/30 backdrop-blur-xs shadow-2xs">
+                                <span class="absolute top-2.5 right-2.5 text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full bg-[#0b2545]/95 text-[#f4c430] border border-[#d4af37] backdrop-blur-xs shadow-2xs">
                                     ${item.category || "General"}
                                 </span>
                             </div>
@@ -1111,19 +1147,19 @@
                                 <p class="text-xs text-slate-600 line-clamp-2 mt-1 leading-relaxed">${item.desc || item.description || ""}</p>
                             </div>
                             <div>
-                                <label class="block text-[11px] font-bold text-amber-900 mb-1">Select Size / Watt:</label>
-                                <select id="size-select-${idx}" onchange="updateCardPrice(${idx})" class="w-full bg-amber-50/50 border border-amber-600/25 focus:border-amber-600 rounded-xl p-2.5 text-xs font-semibold text-slate-900 outline-none">
+                                <label class="block text-[11px] font-bold text-[#0b2545] mb-1">Select Size / Watt:</label>
+                                <select id="size-select-${idx}" onchange="updateCardPrice(${idx})" class="w-full bg-blue-50/50 border border-[#d4af37]/25 focus:border-[#d4af37] rounded-xl p-2.5 text-xs font-semibold text-slate-900 outline-none">
                                     ${sizes.map((s, sIdx) => `<option value="${sIdx}" data-price="${s.price}">${s.name} — NLe ${s.price}</option>`).join("")}
                                 </select>
                             </div>
                         </div>
-                        <div class="pt-3 border-t border-amber-600/15 space-y-2.5">
+                        <div class="pt-3 border-t border-[#d4af37]/15 space-y-2.5">
                             <div class="flex justify-between items-baseline">
                                 <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Price</span>
-                                <span id="card-price-${idx}" class="text-base font-extrabold text-amber-800">NLe ${firstPrice}</span>
+                                <span id="card-price-${idx}" class="text-base font-extrabold text-[#0b2545]">NLe ${firstPrice}</span>
                             </div>
                             <div class="grid grid-cols-2 gap-2">
-                                <button onclick="addToCart(${idx})" class="bg-gradient-to-r from-amber-700 to-amber-600 hover:from-amber-600 hover:to-amber-500 text-white py-2.5 rounded-xl text-xs font-extrabold shadow-2xs transition">+ Add to Cart</button>
+                                <button onclick="addToCart(${idx})" class="bg-gradient-to-r from-[#0b2545] to-[#134074] hover:brightness-110 text-white py-2.5 rounded-xl text-xs font-extrabold shadow-2xs transition">+ Add to Cart</button>
                                 <button onclick="openQuickOrderModal(${idx})" class="bg-gradient-to-r from-emerald-700 to-emerald-600 hover:from-emerald-600 hover:to-emerald-500 text-white py-2.5 rounded-xl text-xs font-extrabold shadow-2xs transition">📲 Quick Order</button>
                             </div>
                             ${ownerKey ? `<button onclick="deleteProduct(${idx})" class="w-full bg-red-50 hover:bg-red-100 text-red-700 border border-red-200 py-1.5 rounded-xl text-xs font-bold transition">Delete Product</button>` : ""}
@@ -1255,10 +1291,10 @@
                 const sub = item.price * item.qty;
                 total += sub;
                 return `
-                    <div class="flex justify-between items-center bg-amber-50/50 border border-amber-600/20 rounded-2xl p-3 text-xs">
+                    <div class="flex justify-between items-center bg-blue-50/50 border border-[#d4af37]/20 rounded-2xl p-3 text-xs">
                         <div>
                             <p class="font-bold text-slate-900">${item.name} (${item.optionName})</p>
-                            <p class="text-slate-600 mt-0.5">NLe ${item.price} × ${item.qty} = <strong class="text-amber-900">NLe ${sub}</strong></p>
+                            <p class="text-slate-600 mt-0.5">NLe ${item.price} × ${item.qty} = <strong class="text-[#0b2545]">NLe ${sub}</strong></p>
                         </div>
                         <button onclick="removeFromCart(${i})" class="text-red-600 hover:bg-red-50 rounded-lg font-bold px-2 py-1">✕</button>
                     </div>
