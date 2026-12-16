@@ -832,14 +832,16 @@
                 renotify: true,
                 url: "/#store-section"
             };
+
+            let shownViaSW = false;
             if ("serviceWorker" in navigator) {
                 try {
                     const reg = await navigator.serviceWorker.ready;
                     if (reg && reg.active && typeof reg.active.postMessage === "function") {
                         reg.active.postMessage(payload);
-                        return;
+                        shownViaSW = true;
                     }
-                    if (reg && typeof reg.showNotification === "function") {
+                    if (!shownViaSW && reg && typeof reg.showNotification === "function") {
                         await reg.showNotification(notifTitle, {
                             body: payload.body,
                             icon: payload.icon,
@@ -848,36 +850,64 @@
                             renotify: payload.renotify,
                             data: { url: payload.url }
                         });
-                        return;
+                        shownViaSW = true;
                     }
                 } catch (e) {}
             }
-            try {
-                new Notification(notifTitle, {
-                    body: payload.body,
-                    icon: payload.icon,
-                    badge: payload.badge,
-                    tag: payload.tag
-                });
-            } catch (e) {}
+
+            if (!shownViaSW) {
+                try {
+                    new Notification(notifTitle, {
+                        body: payload.body,
+                        icon: payload.icon,
+                        badge: payload.badge,
+                        tag: payload.tag
+                    });
+                } catch (e) {}
+            }
+        }
+
+        async function syncAllNotificationSystems({ showTestAlert = false } = {}) {
+            if (!("Notification" in window)) {
+                await updatePhoneAlertButtonState();
+                return;
+            }
+
+            if (Notification.permission === "granted") {
+                await updatePhoneAlertButtonState();
+
+                if (showTestAlert) {
+                    await fireInstantPushNotification(
+                        "🔔 Alfred Enterprise",
+                        "Notifications are ON — you will receive instant pop-up messages."
+                    );
+                }
+
+                try {
+                    await registerBackgroundPushSubscription();
+                } catch (pushErr) {
+                    console.warn("Push subscription note:", pushErr);
+                }
+
+                await updatePhoneAlertButtonState();
+            } else {
+                await updatePhoneAlertButtonState();
+            }
         }
 
         async function enablePhoneNotifications() {
             if (!("Notification" in window)) return;
-            if (Notification.permission === "denied") return;
+            if (Notification.permission === "denied") {
+                alert("Notifications are blocked in your browser settings. Please allow Notifications for this site in your browser site settings to receive pop-up alerts.");
+                await updatePhoneAlertButtonState();
+                return;
+            }
             try {
                 const permission = Notification.permission === "granted"
                     ? "granted"
                     : await Notification.requestPermission();
                 if (permission === "granted") {
-                    await fireInstantPushNotification(
-                        "🔔 Alfred Enterprise",
-                        "Notifications are ON — you will receive instant pop-up messages."
-                    );
-                    registerBackgroundPushSubscription()
-                        .then(() => updatePhoneAlertButtonState())
-                        .catch((pushErr) => console.warn("Push subscription note:", pushErr));
-                    updatePhoneAlertButtonState();
+                    await syncAllNotificationSystems({ showTestAlert: true });
                 } else {
                     await updatePhoneAlertButtonState();
                 }
@@ -1427,7 +1457,7 @@
             renderCategoryFilterBar();
             updatePhoneAlertButtonState();
             if ("Notification" in window && Notification.permission === "granted") {
-                registerBackgroundPushSubscription().then(updatePhoneAlertButtonState).catch(() => {});
+                syncAllNotificationSystems({ showTestAlert: false });
             }
             const prodFileInput = document.getElementById("new-prod-image");
             if (prodFileInput) {
