@@ -1,4 +1,4 @@
-const CACHE_NAME = "alfred-enterprise-v5";
+const CACHE_NAME = "alfred-enterprise-v6";
 const STATIC_ASSETS = [
   "/",
   "/index.html",
@@ -120,6 +120,7 @@ self.addEventListener("message", (event) => {
     badge: payload.badge || "/icons/icon-192.jpg?v=2",
     tag: payload.tag || "alfred-instant-push-on",
     renotify: true,
+    requireInteraction: Boolean(payload.requireInteraction),
     data: {
       url: payload.url || "/#store-section"
     }
