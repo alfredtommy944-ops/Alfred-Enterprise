@@ -89,8 +89,28 @@ self.addEventListener("push", (event) => {
     image: data.image || undefined,
     tag: data.tag || "alfred-enterprise-alert",
     renotify: true,
+    requireInteraction: Boolean(data.requireInteraction),
     data: {
       url: data.url || "/#store-section"
+    }
+  };
+
+  event.waitUntil(self.registration.showNotification(title, options));
+});
+
+self.addEventListener("message", (event) => {
+  const payload = event.data;
+  if (!payload || payload.type !== "INSTANT_NOTIFICATION") return;
+
+  const title = payload.title || "🔔 Alfred Enterprise";
+  const options = {
+    body: payload.body || "Notifications are ON — you will receive instant pop-up messages.",
+    icon: payload.icon || "/icons/icon-192.jpg?v=2",
+    badge: payload.badge || "/icons/icon-192.jpg?v=2",
+    tag: payload.tag || "alfred-instant-push-on",
+    renotify: true,
+    data: {
+      url: payload.url || "/#store-section"
     }
   };
 
