@@ -201,14 +201,14 @@
         </div>
     </div>
 
-    <!-- Phone-Style Pop-Up Notification Dialog for New Product Drops -->
+    <!-- Phone-Style Pop-Up Notification Dialog for New Product Drops & Pop-Up Messages -->
     <div id="new-drop-popup" class="fixed inset-x-0 top-4 z-50 px-4 hidden pointer-events-none">
         <div class="max-w-md mx-auto bg-white/95 backdrop-blur-md border-2 border-[#d4af37] rounded-3xl p-5 shadow-2xl pointer-events-auto space-y-3">
             <div class="flex items-start justify-between gap-3">
                 <div class="flex items-center gap-3">
                     <span class="w-10 h-10 rounded-2xl bg-gradient-to-br from-[#0b2545] to-[#134074] border border-[#d4af37] flex items-center justify-center text-lg shrink-0 shadow-2xs">🔔</span>
                     <div>
-                        <p class="text-[10px] font-extrabold uppercase tracking-widest text-[#b8860b]">Alfred Enterprise Alert</p>
+                        <p class="text-[10px] font-extrabold uppercase tracking-widest text-[#b8860b]">Alfred Enterprise Pop-Up</p>
                         <h4 id="new-drop-popup-title" class="text-sm font-extrabold text-slate-900">New products have been dropped!</h4>
                     </div>
                 </div>
@@ -221,8 +221,11 @@
                 <a href="#store-section" onclick="dismissNewProductsBanner()" class="flex-1 text-center bg-gradient-to-r from-[#0b2545] to-[#134074] hover:brightness-110 text-white px-4 py-2.5 rounded-xl text-xs font-bold shadow-xs transition">
                     View New Products
                 </a>
-                <button type="button" id="enable-phone-alerts-btn" onclick="enablePhoneNotifications()" class="bg-emerald-700 hover:bg-emerald-600 text-white px-3.5 py-2.5 rounded-xl text-xs font-bold shadow-xs transition">
-                    📱 Phone Alert
+                <button type="button" id="popup-allow-notif-btn" onclick="allowSendNotification()" class="bg-sky-900 hover:bg-sky-800 text-[#f4c430] border border-[#d4af37]/40 px-3 py-2.5 rounded-xl text-xs font-bold shadow-xs transition">
+                    Allow to Send Notification
+                </button>
+                <button type="button" id="popup-allow-msg-btn" onclick="allowSendPopupMessage()" class="bg-emerald-700 hover:bg-emerald-600 text-white px-3 py-2.5 rounded-xl text-xs font-bold shadow-xs transition">
+                    Allow to Send Pop-Up Message
                 </button>
             </div>
         </div>
@@ -265,8 +268,11 @@
                 <a href="./spirit-wisps-game.html" class="nav-chip px-3 py-2 rounded-xl font-bold text-xs">
                     ✨ Spirit Wisps
                 </a>
-                <button type="button" id="header-phone-alert-btn" onclick="enablePhoneNotifications()" class="bg-sky-950/50 hover:bg-sky-900 text-[#f4c430] border border-[#d4af37]/35 px-3 py-2 rounded-xl font-bold text-xs transition">
-                    🔔 Alerts
+                <button type="button" id="header-allow-notif-btn" onclick="allowSendNotification()" class="bg-sky-950/70 hover:bg-sky-900 text-[#f4c430] border border-[#d4af37]/40 px-3 py-2 rounded-xl font-bold text-xs transition">
+                    🔔 Allow to Send Notification
+                </button>
+                <button type="button" id="header-allow-popup-btn" onclick="allowSendPopupMessage()" class="bg-emerald-700 hover:bg-emerald-600 text-white border border-emerald-400/40 px-3 py-2 rounded-xl font-bold text-xs shadow transition">
+                    💬 Allow to Send Pop-Up Message
                 </button>
                 <button onclick="toggleCartModal()" class="bg-gradient-to-r from-[#d4af37] via-[#f4c430] to-[#b8860b] hover:brightness-110 text-[#0b2545] px-4 py-2 rounded-xl font-bold text-xs sm:text-sm flex items-center gap-2 shadow-md shadow-[#d4af37]/20 transition">
                     🛒 Cart <span id="cart-count" class="bg-[#0b2545] text-white px-2 py-0.5 rounded-full text-xs font-extrabold shadow-2xs">0</span>
@@ -768,15 +774,34 @@
             return `${(p.name || "").trim().toLowerCase()}::${(p.category || "").trim().toLowerCase()}::${sizesPart}`;
         }
 
+        function showInPagePopupMessage(title, body) {
+            const banner = document.getElementById("new-products-banner");
+            const titleEl = document.getElementById("new-products-banner-title");
+            const subEl = document.getElementById("new-products-banner-sub");
+            if (titleEl && title) titleEl.innerText = title;
+            if (subEl && body) subEl.innerText = body;
+            if (banner) banner.classList.remove("hidden");
+            showNewDropPopup(
+                title || "💬 Pop-Up Message",
+                body || "Pop-up message triggered for Alfred Enterprise."
+            );
+        }
+
         async function updatePhoneAlertButtonState() {
-            const btns = [
-                document.getElementById("enable-phone-alerts-btn"),
-                document.getElementById("header-phone-alert-btn")
+            const notifBtns = [
+                document.getElementById("header-allow-notif-btn"),
+                document.getElementById("popup-allow-notif-btn")
             ];
+            const popupBtns = [
+                document.getElementById("header-allow-popup-btn"),
+                document.getElementById("popup-allow-msg-btn")
+            ];
+
             if (!("Notification" in window)) {
-                btns.forEach(btn => btn && btn.classList.add("hidden"));
+                notifBtns.forEach(btn => btn && btn.classList.add("hidden"));
                 return;
             }
+
             const perm = Notification.permission;
             let hasPushSub = false;
             if (perm === "granted" && "serviceWorker" in navigator) {
@@ -785,12 +810,20 @@
                     hasPushSub = Boolean(await reg.pushManager.getSubscription());
                 } catch (e) {}
             }
-            btns.forEach(btn => {
+
+            notifBtns.forEach(btn => {
                 if (!btn) return;
-                if (perm === "granted" && hasPushSub) btn.innerText = "✓ Home Alerts On";
-                else if (perm === "granted") btn.innerText = "🔔 Enable Home Push";
-                else if (perm === "denied") btn.innerText = "🔔 In-App Alert";
-                else btn.innerText = "🔔 Alerts";
+                if (perm === "granted" && hasPushSub) btn.innerText = "✓ Notification Allowed";
+                else if (perm === "granted") btn.innerText = "✓ Notification On";
+                else if (perm === "denied") btn.innerText = "🔔 Notification Blocked";
+                else btn.innerText = "🔔 Allow to Send Notification";
+            });
+
+            popupBtns.forEach(btn => {
+                if (!btn) return;
+                btn.innerText = perm === "granted"
+                    ? "💬 Send Pop-Up Message"
+                    : "💬 Allow to Send Pop-Up Message";
             });
         }
 
@@ -820,16 +853,17 @@
 
         async function fireInstantPushNotification(title, body) {
             if (!("Notification" in window) || Notification.permission !== "granted") return;
-            const notifTitle = title || "Alfred Enterprise";
-            const notifBody = body || "Notifications are switched ON. You will receive instant updates from Alfred Enterprise.";
+            const notifTitle = title || "💬 Alfred Enterprise Pop-Up";
+            const notifBody = body || "Pop-up message from Alfred Enterprise.";
             const payload = {
                 type: "INSTANT_NOTIFICATION",
                 title: notifTitle,
                 body: notifBody,
                 icon: "/icons/icon-192.jpg?v=2",
                 badge: "/icons/icon-192.jpg?v=2",
-                tag: "alfred-instant-push-on",
+                tag: "alfred-popup-message-" + Date.now(),
                 renotify: true,
+                requireInteraction: true,
                 url: "/#store-section"
             };
 
@@ -848,6 +882,7 @@
                             badge: payload.badge,
                             tag: payload.tag,
                             renotify: payload.renotify,
+                            requireInteraction: payload.requireInteraction,
                             data: { url: payload.url }
                         });
                         shownViaSW = true;
@@ -867,53 +902,67 @@
             }
         }
 
-        async function syncAllNotificationSystems({ showTestAlert = false } = {}) {
-            if (!("Notification" in window)) {
-                await updatePhoneAlertButtonState();
-                return;
-            }
-
-            if (Notification.permission === "granted") {
-                await updatePhoneAlertButtonState();
-
-                if (showTestAlert) {
-                    await fireInstantPushNotification(
-                        "🔔 Alfred Enterprise",
-                        "Notifications are ON — you will receive instant pop-up messages."
-                    );
-                }
-
-                try {
-                    await registerBackgroundPushSubscription();
-                } catch (pushErr) {
-                    console.warn("Push subscription note:", pushErr);
-                }
-
-                await updatePhoneAlertButtonState();
-            } else {
-                await updatePhoneAlertButtonState();
+        async function ensureNotificationAllowed() {
+            if (!("Notification" in window)) return "unsupported";
+            if (Notification.permission === "granted") return "granted";
+            if (Notification.permission === "denied") return "denied";
+            try {
+                return await Notification.requestPermission();
+            } catch (e) {
+                return Notification.permission || "default";
             }
         }
 
-        async function enablePhoneNotifications() {
-            if (!("Notification" in window)) return;
-            if (Notification.permission === "denied") {
-                alert("Notifications are blocked in your browser settings. Please allow Notifications for this site in your browser site settings to receive pop-up alerts.");
+        // Button 1: "Allow to Send Notification"
+        async function allowSendNotification() {
+            const status = await ensureNotificationAllowed();
+            if (status === "denied") {
+                showInPagePopupMessage(
+                    "⚠️ Notifications Blocked",
+                    "Notifications are blocked in your browser/phone settings. Enable Notifications for this site/app in Settings to receive notifications."
+                );
                 await updatePhoneAlertButtonState();
                 return;
             }
-            try {
-                const permission = Notification.permission === "granted"
-                    ? "granted"
-                    : await Notification.requestPermission();
-                if (permission === "granted") {
-                    await syncAllNotificationSystems({ showTestAlert: true });
-                } else {
-                    await updatePhoneAlertButtonState();
+
+            if (status === "granted") {
+                try {
+                    await registerBackgroundPushSubscription();
+                } catch (e) {
+                    console.warn("Push subscription note:", e);
                 }
-            } catch (err) {
-                await updatePhoneAlertButtonState();
+                showInPagePopupMessage(
+                    "🔔 Notifications Allowed",
+                    "You allowed Alfred Enterprise to send notifications to this device."
+                );
+                await fireInstantPushNotification(
+                    "🔔 Alfred Enterprise",
+                    "Notifications are now allowed for Alfred Enterprise."
+                );
             }
+            await updatePhoneAlertButtonState();
+        }
+
+        // Button 2: "Allow to Send Pop-Up Message"
+        async function allowSendPopupMessage() {
+            const status = await ensureNotificationAllowed();
+            const msgTitle = "💬 Pop-Up Message";
+            const msgBody = "Pop-up message active! If your phone does not show a banner over your screen, turn on 'Pop on screen' in your app/browser notification settings.";
+
+            showInPagePopupMessage(msgTitle, msgBody);
+
+            if (status === "granted") {
+                try {
+                    await registerBackgroundPushSubscription();
+                } catch (e) {
+                    console.warn("Push subscription note:", e);
+                }
+                await fireInstantPushNotification(
+                    "💬 Alfred Enterprise Pop-Up",
+                    "Pop-up message sent from Alfred Enterprise."
+                );
+            }
+            await updatePhoneAlertButtonState();
         }
 
         async function broadcastPushToAllSubscribers(title, body) {
@@ -1452,12 +1501,15 @@
             window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank");
         }
 
-        document.addEventListener("DOMContentLoaded", () => {
+        document.addEventListener("DOMContentLoaded", async () => {
             renderTopAndCardQRCodes();
             renderCategoryFilterBar();
-            updatePhoneAlertButtonState();
-            if ("Notification" in window && Notification.permission === "granted") {
-                syncAllNotificationSystems({ showTestAlert: false });
+            await updatePhoneAlertButtonState();
+            if ("Notification" in window && Notification.permission === "granted" && "serviceWorker" in navigator) {
+                try {
+                    await registerBackgroundPushSubscription();
+                    await updatePhoneAlertButtonState();
+                } catch (e) {}
             }
             const prodFileInput = document.getElementById("new-prod-image");
             if (prodFileInput) {
