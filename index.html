@@ -806,25 +806,43 @@
             if (!("Notification" in window) || Notification.permission !== "granted") return;
             const notifTitle = title || "Alfred Enterprise";
             const notifBody = body || "Notifications are switched ON. You will receive instant updates from Alfred Enterprise.";
-            const options = {
+            const payload = {
+                type: "INSTANT_NOTIFICATION",
+                title: notifTitle,
                 body: notifBody,
                 icon: "/icons/icon-192.jpg?v=2",
                 badge: "/icons/icon-192.jpg?v=2",
                 tag: "alfred-instant-push-on",
                 renotify: true,
-                data: { url: "/#store-section" }
+                url: "/#store-section"
             };
             if ("serviceWorker" in navigator) {
                 try {
                     const reg = await navigator.serviceWorker.ready;
+                    if (reg && reg.active && typeof reg.active.postMessage === "function") {
+                        reg.active.postMessage(payload);
+                        return;
+                    }
                     if (reg && typeof reg.showNotification === "function") {
-                        await reg.showNotification(notifTitle, options);
+                        await reg.showNotification(notifTitle, {
+                            body: payload.body,
+                            icon: payload.icon,
+                            badge: payload.badge,
+                            tag: payload.tag,
+                            renotify: payload.renotify,
+                            data: { url: payload.url }
+                        });
                         return;
                     }
                 } catch (e) {}
             }
             try {
-                new Notification(notifTitle, options);
+                new Notification(notifTitle, {
+                    body: payload.body,
+                    icon: payload.icon,
+                    badge: payload.badge,
+                    tag: payload.tag
+                });
             } catch (e) {}
         }
 
