@@ -232,8 +232,8 @@
     </div>
 
     <!-- Header & Business Profile -->
-    <header class="bg-[#0b2545] text-white border-b border-[#d4af37]/30 px-4 py-3.5 sticky top-0 z-40 backdrop-blur-xl shadow-md">
-        <div class="max-w-6xl mx-auto flex flex-col lg:flex-row justify-between items-center gap-4">
+    <header class="bg-[#0b2545] text-white border-b border-[#d4af37]/30 px-4 py-3 z-40 backdrop-blur-xl shadow-md">
+        <div class="max-w-6xl mx-auto flex flex-col lg:flex-row justify-between items-center gap-3">
             <div class="flex items-center gap-3.5">
                 <div class="relative shrink-0">
                     <img id="header-profile-img" src="7359c7-7-new_version.jpg" alt="Alfred Enterprise Logo" decoding="async" fetchpriority="high" class="w-16 h-16 rounded-xl object-contain border-2 border-[#d4af37] ring-4 ring-[#d4af37]/20 shadow-lg bg-[#0b2545]">
@@ -440,8 +440,8 @@
                 <div class="flex items-start sm:items-center gap-3">
                     <span class="text-xl leading-none">🆕</span>
                     <div>
-                        <p id="store-banner-title" class="text-xs sm:text-sm font-extrabold text-[#0b2545]">New products have been added!</p>
-                        <p id="store-banner-sub" class="text-[11px] text-slate-700">Check out the latest items available at Alfred Enterprise.</p>
+                        <p id="new-products-banner-title" class="text-xs sm:text-sm font-extrabold text-[#0b2545]">New products have been added!</p>
+                        <p id="new-products-banner-sub" class="text-[11px] text-slate-700">Check out the latest items available at Alfred Enterprise.</p>
                     </div>
                 </div>
                 <div class="flex items-center gap-2 self-end sm:self-center">
@@ -776,8 +776,8 @@
 
         function showInPagePopupMessage(title, body) {
             const banner = document.getElementById("new-products-banner");
-            const titleEl = document.getElementById("store-banner-title");
-            const subEl = document.getElementById("store-banner-sub");
+            const titleEl = document.getElementById("new-products-banner-title");
+            const subEl = document.getElementById("new-products-banner-sub");
             if (titleEl && title) titleEl.innerText = title;
             if (subEl && body) subEl.innerText = body;
             if (banner) banner.classList.remove("hidden");
@@ -946,9 +946,8 @@
         // Button 2: "Allow to Send Pop-Up Message"
         async function allowSendPopupMessage() {
             const status = await ensureNotificationAllowed();
-            const msgTitle = "💬 Pop-Up Message & Banner Guide";
-            const msgBody =
-                "Pop-up message triggered! To see floating banners over your screen on Android: open Settings → Apps → Chrome (or Alfred Enterprise) → Notifications → turn ON 'Pop on screen'.";
+            const msgTitle = "💬 Pop-Up Message";
+            const msgBody = "Pop-up message active! If your phone does not show a banner over your screen, turn on 'Pop on screen' in your app/browser notification settings.";
 
             showInPagePopupMessage(msgTitle, msgBody);
 
@@ -960,7 +959,7 @@
                 }
                 await fireInstantPushNotification(
                     "💬 Alfred Enterprise Pop-Up",
-                    "Pop-up message sent! Enable 'Pop on screen' in app settings if you don't see a top banner."
+                    "Pop-up message sent from Alfred Enterprise."
                 );
             }
             await updatePhoneAlertButtonState();
@@ -1044,8 +1043,8 @@
 
         function evaluateNewProductsBanner() {
             const banner = document.getElementById("new-products-banner");
-            const titleEl = document.getElementById("store-banner-title");
-            const subEl = document.getElementById("store-banner-sub");
+            const titleEl = document.getElementById("new-products-banner-title");
+            const subEl = document.getElementById("new-products-banner-sub");
             if (!banner || !Array.isArray(products) || products.length === 0) return;
             try {
                 const currentSigs = products.map(getProductSignature);
@@ -1558,8 +1557,8 @@
 
         if ("serviceWorker" in navigator) {
             window.addEventListener("load", () => {
-                navigator.serviceWorker.register("/sw.js?v=7")
-                    .then(() => console.log("Service Worker v7 registered"))
+                navigator.serviceWorker.register("/sw.js?v=5")
+                    .then(() => console.log("Service Worker v5 registered"))
                     .catch((err) => console.log("SW error:", err));
             });
         }
