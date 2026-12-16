@@ -11,7 +11,15 @@ const STATIC_ASSETS = [
 self.addEventListener("install", (event) => {
   self.skipWaiting();
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(STATIC_ASSETS))
+    caches.open(CACHE_NAME).then(async (cache) => {
+      for (const asset of STATIC_ASSETS) {
+        try {
+          await cache.add(asset);
+        } catch (err) {
+          console.warn("Skipped precache asset:", asset, err);
+        }
+      }
+    })
   );
 });
 
@@ -86,7 +94,6 @@ self.addEventListener("push", (event) => {
     body: data.body || "New items are now available at IDA, Kenema City.",
     icon: data.icon || "/icons/icon-192.jpg?v=2",
     badge: data.badge || "/icons/icon-192.jpg?v=2",
-    image: data.image || undefined,
     tag: data.tag || "alfred-enterprise-alert",
     renotify: true,
     requireInteraction: Boolean(data.requireInteraction),
@@ -94,6 +101,10 @@ self.addEventListener("push", (event) => {
       url: data.url || "/#store-section"
     }
   };
+
+  if (data.image) {
+    options.image = data.image;
+  }
 
   event.waitUntil(self.registration.showNotification(title, options));
 });
@@ -114,6 +125,10 @@ self.addEventListener("message", (event) => {
     }
   };
 
+  if (payload.image) {
+    options.image = payload.image;
+  }
+
   event.waitUntil(self.registration.showNotification(title, options));
 });
 
@@ -122,11 +137,16 @@ self.addEventListener("notificationclick", (event) => {
   const targetUrl = (event.notification.data && event.notification.data.url) || "/#store-section";
 
   event.waitUntil(
-    clients.matchAll({ type: "window", includeUncontrolled: true }).then((clientList) => {
+    clients.matchAll({ type: "window", includeUncontrolled: true }).then(async (clientList) => {
       for (const client of clientList) {
         if ("focus" in client) {
-          client.navigate(targetUrl);
-          return client.focus();
+          await client.focus();
+          if ("navigate" in client && client.url !== targetUrl) {
+            try {
+              await client.navigate(targetUrl);
+            } catch (e) {}
+          }
+          return;
         }
       }
       if (clients.openWindow) {
